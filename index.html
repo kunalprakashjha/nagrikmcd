@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAGRIK WAR ROOM — Delhi MCD 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --void:#030508; --deep:#07090f; --card:#0c1220; --card2:#111827; --hover:#162035;
+  --saffron:#FF6B1A; --saffron-d:#9C3D0A; --saffron-g:#FF8C42;
+  --amber:#F59E0B; --amber-d:#B45309;
+  --elec:#38BDF8; --elec-d:#0369A1;
+  --green:#10B981; --green-d:#065F46;
+  --red:#EF4444; --red-d:#7F1D1D;
+  --purple:#A855F7; --purple-d:#581C87;
+  --w:#F8FAFC; --g1:#E2E8F0; --g3:#94A3B8; --g5:#475569; --g7:#1E293B; --g8:#0F172A;
+  --border:rgba(255,107,26,.18); --bs:rgba(255,255,255,.06);
+  --fd:'Bebas Neue',cursive; --fb:'Barlow',sans-serif; --fc:'Barlow Condensed',sans-serif; --fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--w);font-family:var(--fb);font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--deep)}::-webkit-scrollbar-thumb{background:var(--saffron-d);border-radius:2px}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(3,5,8,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:1000}
+.nav-brand{font-family:var(--fd);font-size:20px;letter-spacing:3px;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.pulse{width:8px;height:8px;background:var(--saffron);border-radius:50%;animation:pdot 1.5s ease-in-out infinite}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.7)}50%{box-shadow:0 0 0 8px rgba(255,107,26,0)}}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-live{font-family:var(--fm);font-size:10px;color:var(--green);display:flex;align-items:center;gap:5px}
+.nav-live::before{content:'●';animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.nav-time{font-family:var(--fm);font-size:10px;color:var(--g5)}
+
+/* TABS NAV */
+.tab-nav{position:sticky;top:56px;z-index:999;background:rgba(3,5,8,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--bs);padding:0 24px;display:flex;gap:0;overflow-x:auto}
+.tab-nav::-webkit-scrollbar{height:2px}
+.tn{padding:14px 16px;font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g5);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tn:hover{color:var(--g3)}
+.tn.active{color:var(--saffron);border-bottom-color:var(--saffron)}
+.tn .ti{margin-right:5px}
+
+/* TAB PANELS */
+.panel{display:none;padding:40px 24px;max-width:1500px;margin:0 auto;animation:fadein .3s ease}
+.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 112px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:60px 24px 40px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,26,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,26,.04) 1px,transparent 1px);background-size:50px 50px;animation:gs 20s linear infinite}
+@keyframes gs{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.1) 0%,transparent 70%);top:-100px;left:-100px;pointer-events:none}
+.hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.07) 0%,transparent 70%);bottom:0;right:10%;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1400px;margin:0 auto;width:100%}
+.eyebrow{font-family:var(--fm);font-size:11px;color:var(--saffron);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.etag{background:rgba(255,107,26,.15);border:1px solid var(--border);padding:3px 10px;border-radius:2px}
+.htitle{font-family:var(--fd);font-size:clamp(56px,10vw,120px);line-height:.9;letter-spacing:2px;margin-bottom:8px}
+.htitle .l1{color:var(--w);display:block}
+.htitle .l2{display:block;-webkit-text-stroke:2px var(--saffron);color:transparent}
+.htitle .l3{display:block;color:var(--saffron);font-size:45%;letter-spacing:8px}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:48px;border:1px solid var(--border);background:var(--border);border-radius:6px;overflow:hidden}
+.hstat{background:var(--card);padding:22px 18px;text-align:center;transition:background .2s}
+.hstat:hover{background:var(--hover)}
+.hval{font-family:var(--fd);font-size:40px;line-height:1;color:var(--saffron);display:block}
+.hval.b{color:var(--elec)}.hval.g{color:var(--green)}.hval.a{color:var(--amber)}.hval.p{color:var(--purple)}
+.hlab{font-family:var(--fc);font-size:10px;color:var(--g3);letter-spacing:2px;text-transform:uppercase;margin-top:4px;display:block}
+
+/* SECTION HEADERS */
+.sh{margin-bottom:32px}
+.sey{font-family:var(--fm);font-size:10px;color:var(--saffron);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.stitle{font-family:var(--fd);font-size:clamp(32px,5vw,60px);line-height:.95;letter-spacing:1px}
+.stitle .acc{color:var(--saffron)}
+.sdesc{font-size:13px;color:var(--g3);line-height:1.7;max-width:600px;margin-top:8px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:22px;transition:border-color .2s,background .2s}
+.card:hover{border-color:var(--border);background:var(--hover)}
+.card.hi{border-color:var(--saffron-d)}
+
+/* GRID UTILS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* OPENING GRID */
+.ogg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:var(--bs);border:1px solid var(--bs);border-radius:8px;overflow:hidden;margin-bottom:28px}
+.ogi{background:var(--card);padding:24px;position:relative;overflow:hidden;transition:background .2s}
+.ogi:hover{background:var(--hover)}
+.ogi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.ogi.s::before{background:linear-gradient(90deg,var(--saffron),transparent)}
+.ogi.b::before{background:linear-gradient(90deg,var(--elec),transparent)}
+.ogi.g::before{background:linear-gradient(90deg,var(--green),transparent)}
+.ogi.a::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.ogi.r::before{background:linear-gradient(90deg,var(--red),transparent)}
+.ogi.p::before{background:linear-gradient(90deg,var(--purple),transparent)}
+.onum{font-family:var(--fd);font-size:48px;line-height:1;display:block}
+.onum.s{color:var(--saffron)}.onum.b{color:var(--elec)}.onum.g{color:var(--green)}.onum.a{color:var(--amber)}.onum.r{color:var(--red)}.onum.p{color:var(--purple)}
+.olab{font-family:var(--fc);font-size:13px;font-weight:600;color:var(--w);margin:4px 0 6px;letter-spacing:1px}
+.osub{font-size:11px;color:var(--g3);line-height:1.5}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.ba{background:rgba(255,107,26,.2);color:#FF8C42;border:1px solid rgba(255,107,26,.3)}
+.bb{background:rgba(245,158,11,.2);color:#FCD34D;border:1px solid rgba(245,158,11,.3)}
+.bi{background:rgba(56,189,248,.15);color:var(--elec);border:1px solid rgba(56,189,248,.25)}
+.bv{background:rgba(168,85,247,.2);color:#C084FC;border:1px solid rgba(168,85,247,.3)}
+.bn{background:rgba(148,163,184,.15);color:var(--g3);border:1px solid rgba(148,163,184,.2)}
+.bo{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+
+/* WARD TABLE */
+.wtw{overflow-x:auto;border:1px solid var(--bs);border-radius:8px;background:var(--card)}
+.wt{width:100%;border-collapse:collapse;font-size:12px}
+.wt thead th{background:var(--deep);padding:9px 11px;text-align:left;font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g3);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0}
+.wt tbody tr{border-bottom:1px solid var(--bs);transition:background .15s}
+.wt tbody tr:hover{background:var(--hover)}
+.wt tbody tr.t1{border-left:3px solid var(--saffron)}
+.wt tbody tr.t2{border-left:3px solid var(--elec)}
+.wt tbody tr.t3{border-left:3px solid var(--green)}
+.wt tbody td{padding:8px 11px;vertical-align:middle}
+.ts{max-height:580px;overflow-y:auto}
+.ts::-webkit-scrollbar{width:3px}
+.ts::-webkit-scrollbar-thumb{background:var(--saffron-d)}
+
+.rb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-family:var(--fc);font-size:11px;font-weight:700}
+.rb.t1{background:rgba(255,107,26,.2);color:var(--saffron);border:1px solid var(--saffron-d)}
+.rb.t2{background:rgba(56,189,248,.15);color:var(--elec);border:1px solid var(--elec-d)}
+.rb.t3{background:rgba(16,185,129,.15);color:var(--green);border:1px solid var(--green-d)}
+
+.mc{font-family:var(--fm);font-size:11px}
+.mc.ex{color:#FF4444;font-weight:700}.mc.hi{color:var(--saffron)}.mc.me{color:var(--amber)}.mc.lo{color:var(--g3)}
+.rt{font-family:var(--fm);font-size:9px;padding:2px 6px;border-radius:2px;display:inline-block}
+.rg{background:rgba(148,163,184,.15);color:var(--g3);border:1px solid var(--g5)}
+.rgw{background:rgba(168,85,247,.15);color:#C084FC;border:1px solid rgba(168,85,247,.3)}
+.rsc{background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.3)}
+.rscw{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+
+/* SCORE BAR */
+.sb-w{display:flex;align-items:center;gap:6px}
+.sb{flex:1;height:5px;background:var(--g7);border-radius:3px;overflow:hidden}
+.sf{height:100%;border-radius:3px}
+.sf.t1{background:linear-gradient(90deg,var(--saffron),var(--amber))}
+.sf.t2{background:linear-gradient(90deg,var(--elec),#818CF8)}
+.sf.t3{background:linear-gradient(90deg,var(--green),#34D399)}
+.sn{font-family:var(--fm);font-size:10px;color:var(--amber);min-width:24px;text-align:right}
+
+/* TIER HEADER */
+.th{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:2px;border-radius:6px 6px 0 0}
+.th.t1{background:linear-gradient(90deg,rgba(255,107,26,.12),transparent);border-left:4px solid var(--saffron)}
+.th.t2{background:linear-gradient(90deg,rgba(56,189,248,.1),transparent);border-left:4px solid var(--elec)}
+.th.t3{background:linear-gradient(90deg,rgba(16,185,129,.1),transparent);border-left:4px solid var(--green)}
+.tl{font-family:var(--fd);font-size:26px;letter-spacing:2px}
+.t1 .tl{color:var(--saffron)}.t2 .tl{color:var(--elec)}.t3 .tl{color:var(--green)}
+.td-s{font-size:11px;color:var(--g3);font-family:var(--fc)}
+
+/* HIGHLIGHT BOX */
+.hbox{background:linear-gradient(135deg,rgba(255,107,26,.08),rgba(255,107,26,.02));border:1px solid var(--border);border-left:4px solid var(--saffron);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.hbox p{font-size:13px;color:var(--g1);line-height:1.8}
+.hbox strong{color:var(--saffron)}
+.hbox.b{border-left-color:var(--elec);background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(56,189,248,.01))}
+.hbox.g{border-left-color:var(--green);background:linear-gradient(135deg,rgba(16,185,129,.06),rgba(16,185,129,.01))}
+.hbox.r{border-left-color:var(--red);background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(239,68,68,.01))}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--saffron-d),transparent);margin:32px 0;opacity:.5}
+
+/* CLUSTER CARD */
+.cc{background:var(--card);border:1px solid var(--bs);border-radius:8px;overflow:hidden;transition:transform .2s,border-color .2s}
+.cc:hover{transform:translateY(-3px);border-color:var(--saffron-d)}
+.cc-h{padding:18px 18px 14px;background:linear-gradient(135deg,rgba(255,107,26,.1),rgba(255,107,26,.02));border-bottom:1px solid var(--bs);position:relative}
+.cc-num{font-family:var(--fd);font-size:52px;color:rgba(255,107,26,.12);position:absolute;right:12px;top:4px;line-height:1}
+.cc-name{font-family:var(--fc);font-size:17px;font-weight:700;color:var(--w);letter-spacing:1px}
+.cc-wc{font-family:var(--fm);font-size:10px;color:var(--saffron);margin-top:4px}
+.cc-b{padding:14px 18px}
+.cc-wlist{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.cc-wt{background:var(--g8);border:1px solid var(--g7);padding:2px 7px;border-radius:2px;font-family:var(--fm);font-size:9px;color:var(--g3)}
+.cc-why{font-size:12px;color:var(--g3);line-height:1.6;border-top:1px solid var(--bs);padding-top:10px;margin-top:8px}
+
+/* GRIEVANCE CARD */
+.gc{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:18px;position:relative;overflow:hidden}
+.gc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
+.gcr::before{background:var(--red)}.gca::before{background:var(--amber)}.gcb::before{background:var(--elec)}.gcg::before{background:var(--green)}.gcs::before{background:var(--saffron)}.gcp::before{background:var(--purple)}
+.gci{font-size:26px;margin-bottom:8px;display:block}
+.gct{font-family:var(--fc);font-size:15px;font-weight:700;color:var(--w);margin-bottom:5px}
+.gcv{font-family:var(--fd);font-size:30px;color:var(--saffron);line-height:1;margin-bottom:5px}
+.gcb2{font-size:12px;color:var(--g3);line-height:1.6}
+
+/* PARTY ANALYSIS */
+.party-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.party-card{background:var(--card);border:1px solid var(--bs);border-radius:8px;overflow:hidden}
+.party-header{padding:18px 20px;border-bottom:1px solid var(--bs)}
+.party-name{font-family:var(--fd);font-size:28px;letter-spacing:2px}
+.party-status{font-family:var(--fm);font-size:10px;margin-top:4px;letter-spacing:2px}
+.party-body{padding:16px 20px}
+.party-metric{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bs);font-size:12px}
+.party-metric:last-child{border-bottom:none}
+.party-metric-val{font-family:var(--fm);font-size:12px;font-weight:600}
+.pm-red{color:var(--red)}.pm-amber{color:var(--amber)}.pm-green{color:var(--green)}.pm-blue{color:var(--elec)}
+.party-verdict{margin-top:12px;padding:10px 14px;border-radius:6px;font-size:12px;line-height:1.6}
+.pv-aap{background:rgba(255,107,26,.08);border-left:3px solid var(--saffron)}
+.pv-bjp{background:rgba(245,158,11,.08);border-left:3px solid var(--amber)}
+.pv-ivp{background:rgba(168,85,247,.08);border-left:3px solid var(--purple)}
+.pv-inc{background:rgba(56,189,248,.08);border-left:3px solid var(--elec)}
+
+/* DEMO */
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.demo-card{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:18px}
+.demo-label{font-family:var(--fc);font-size:13px;font-weight:700;color:var(--w);margin-bottom:12px;letter-spacing:1px}
+.demo-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px}
+.demo-bar-label{color:var(--g3);min-width:90px}
+.demo-bar{flex:1;height:6px;background:var(--g7);border-radius:3px;overflow:hidden}
+.demo-bar-fill{height:100%;border-radius:3px}
+.demo-pct{font-family:var(--fm);font-size:10px;color:var(--g3);min-width:32px;text-align:right}
+
+/* CANDIDATE CRITERIA */
+.crit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.crit-card{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:18px}
+.crit-title{font-family:var(--fc);font-size:15px;font-weight:700;color:var(--w);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.crit-icon{font-size:18px}
+.crit-body{font-size:12px;color:var(--g3);line-height:1.7}
+.crit-check{margin-top:10px}
+.crit-check-item{display:flex;gap:8px;margin-bottom:5px;font-size:12px}
+.crit-check-item::before{content:'✓';color:var(--green);flex-shrink:0}
+.crit-check-item.no::before{content:'✗';color:var(--red)}
+
+/* ALLIANCE MAP */
+.alliance-card{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:20px;margin-bottom:14px}
+.ac-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ac-org{font-family:var(--fc);font-size:16px;font-weight:700;color:var(--w)}
+.ac-type{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:2px;letter-spacing:1px}
+.act-rwa{background:rgba(56,189,248,.15);color:var(--elec);border:1px solid rgba(56,189,248,.2)}
+.act-civic{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+.act-party{background:rgba(168,85,247,.15);color:#C084FC;border:1px solid rgba(168,85,247,.2)}
+.act-media{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.ac-body{font-size:12px;color:var(--g3);line-height:1.7}
+.ac-wards{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}
+.ac-ward-tag{font-family:var(--fm);font-size:9px;padding:2px 8px;background:var(--g8);border:1px solid var(--g7);border-radius:2px;color:var(--g5)}
+.ac-strength{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ac-metric{text-align:center;padding:8px;background:var(--deep);border-radius:4px}
+.ac-mval{font-family:var(--fd);font-size:22px;display:block}
+.ac-mlab{font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px}
+
+/* RESERVATION */
+.res-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.res-table-wrap{background:var(--card);border:1px solid var(--bs);border-radius:8px;overflow:hidden}
+.res-table{width:100%;border-collapse:collapse;font-size:12px}
+.res-table th{background:var(--deep);padding:9px 12px;text-align:left;font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:2px;color:var(--g3);border-bottom:1px solid var(--border)}
+.res-table td{padding:8px 12px;border-bottom:1px solid var(--bs);vertical-align:middle}
+.res-table tr:hover td{background:var(--hover)}
+.change-badge{font-family:var(--fm);font-size:9px;padding:2px 6px;border-radius:2px;background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+
+/* SEARCH */
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.si{flex:1;min-width:200px;background:var(--card);border:1px solid var(--bs);border-radius:6px;padding:8px 14px;color:var(--w);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .2s}
+.si:focus{border-color:var(--saffron)}
+.si::placeholder{color:var(--g5)}
+.fs{background:var(--card);border:1px solid var(--bs);border-radius:6px;padding:8px 14px;color:var(--w);font-family:var(--fb);font-size:13px;outline:none;cursor:pointer}
+.rc{font-family:var(--fm);font-size:10px;color:var(--g5)}
+
+/* AVOID */
+.avoid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.avoid-card{background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.12);border-radius:8px;padding:16px}
+.avoid-title{font-family:var(--fc);font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.avoid-body{font-size:11px;color:var(--g3);line-height:1.6}
+
+/* TIMELINE */
+.tline{position:relative;padding-left:30px}
+.tline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--saffron),transparent)}
+.tli{position:relative;margin-bottom:28px}
+.tli::before{content:'';position:absolute;left:-35px;top:6px;width:12px;height:12px;background:var(--saffron);border-radius:50%;border:2px solid var(--void);box-shadow:0 0 12px rgba(255,107,26,.5)}
+.tdate{font-family:var(--fm);font-size:10px;color:var(--saffron);letter-spacing:2px;margin-bottom:3px}
+.ttitle{font-family:var(--fc);font-size:15px;font-weight:700;color:var(--w);margin-bottom:5px}
+.tbody{font-size:12px;color:var(--g3);line-height:1.6}
+.ttags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ttag{padding:2px 8px;background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.2);border-radius:3px;font-size:10px;color:var(--saffron);font-family:var(--fc);letter-spacing:1px}
+
+/* SOCIAL INSIGHTS */
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ins-card{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:18px}
+.ins-plat{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);margin-bottom:7px}
+.ins-text{font-size:13px;color:var(--g1);line-height:1.7;margin-bottom:10px}
+.ins-sent{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-family:var(--fc);font-weight:700;letter-spacing:1px}
+.sa{background:rgba(239,68,68,.2);color:var(--red)}
+.sh2{background:rgba(16,185,129,.2);color:var(--green)}
+.sc{background:rgba(148,163,184,.2);color:var(--g3)}
+
+/* LIVE INTEL */
+.live-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.live-dot{width:10px;height:10px;background:var(--red);border-radius:50%;animation:pdot 1s ease-in-out infinite}
+.live-label{font-family:var(--fd);font-size:28px;letter-spacing:2px;color:var(--red)}
+.live-sub{font-family:var(--fm);font-size:10px;color:var(--g5);letter-spacing:2px;margin-left:auto}
+.live-controls{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.live-btn{padding:8px 18px;font-family:var(--fc);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--card);border:1px solid var(--bs);border-radius:6px;color:var(--g3);cursor:pointer;transition:all .2s}
+.live-btn:hover{border-color:var(--saffron);color:var(--saffron)}
+.live-btn.active{background:var(--saffron);color:#000;border-color:var(--saffron)}
+.live-btn.loading{background:rgba(255,107,26,.15);color:var(--saffron);animation:pulse-border 1.5s ease infinite}
+@keyframes pulse-border{0%,100%{border-color:rgba(255,107,26,.3)}50%{border-color:var(--saffron)}}
+.live-feed{display:flex;flex-direction:column;gap:12px}
+.live-item{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:16px;position:relative;overflow:hidden;transition:border-color .2s}
+.live-item:hover{border-color:var(--border)}
+.live-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--saffron)}
+.live-item.bi::before{background:var(--elec)}
+.live-item.gi::before{background:var(--green)}
+.live-item.ri::before{background:var(--red)}
+.live-item.pi::before{background:var(--purple)}
+.live-item-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.live-item-source{font-family:var(--fm);font-size:9px;color:var(--saffron);letter-spacing:2px}
+.live-item-time{font-family:var(--fm);font-size:9px;color:var(--g5)}
+.live-item-title{font-family:var(--fc);font-size:14px;font-weight:700;color:var(--w);margin-bottom:6px;line-height:1.4}
+.live-item-body{font-size:12px;color:var(--g3);line-height:1.6}
+.live-item-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.live-tag{padding:2px 8px;border-radius:3px;font-size:10px;font-family:var(--fm);letter-spacing:1px}
+.lt-red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.lt-amber{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.lt-blue{background:rgba(56,189,248,.12);color:var(--elec);border:1px solid rgba(56,189,248,.2)}
+.lt-green{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+.lt-purple{background:rgba(168,85,247,.12);color:#C084FC;border:1px solid rgba(168,85,247,.2)}
+.live-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;gap:16px;color:var(--g3)}
+.spinner{width:40px;height:40px;border:3px solid rgba(255,107,26,.2);border-top-color:var(--saffron);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live-error{text-align:center;padding:40px;color:var(--red);font-family:var(--fc);font-size:14px}
+.live-refresh-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-family:var(--fm);font-size:10px;color:var(--g5)}
+.live-refresh-bar .rb2{padding:4px 12px;background:rgba(255,107,26,.1);border:1px solid var(--border);border-radius:4px;color:var(--saffron);cursor:pointer;transition:background .2s}
+.live-refresh-bar .rb2:hover{background:rgba(255,107,26,.2)}
+.live-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px}
+.live-stat{background:var(--card);border:1px solid var(--bs);border-radius:6px;padding:14px;text-align:center}
+.live-stat-val{font-family:var(--fd);font-size:28px;color:var(--saffron);display:block}
+.live-stat-lab{font-family:var(--fc);font-size:9px;color:var(--g5);letter-spacing:2px;margin-top:2px}
+
+/* CHART WRAP */
+.cw{background:var(--card);border:1px solid var(--bs);border-radius:8px;padding:20px}
+.ct{font-family:var(--fc);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g3);margin-bottom:14px}
+
+/* FOOTER */
+.footer{padding:36px 24px;border-top:1px solid var(--bs);text-align:center;margin-top:60px}
+.fb{font-family:var(--fd);font-size:28px;color:var(--saffron);letter-spacing:4px;margin-bottom:6px}
+.fm2{font-family:var(--fm);font-size:9px;color:var(--g5);letter-spacing:2px}
+
+/* PROGRESS */
+.prog{height:4px;background:var(--g7);border-radius:2px;overflow:hidden;margin:4px 0}
+.pf{height:100%;border-radius:2px}
+.pfr{background:var(--red)}.pfa{background:var(--amber)}.pfg{background:var(--green)}.pfb{background:var(--elec)}.pfs{background:var(--saffron)}.pfp{background:var(--purple)}
+
+/* INSIGHT TAG */
+.itag{display:inline-block;padding:2px 8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:3px;font-size:10px;color:var(--amber)}
+.dtag{display:inline-block;padding:2px 8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.15);border-radius:3px;font-size:10px;color:var(--elec)}
+
+/* WARD NAME */
+.wn{font-weight:600;color:var(--w);font-size:12px}
+.wnm{font-family:var(--fm);font-size:10px;color:var(--g5);margin-top:1px}
+
+@media(max-width:768px){.nav-brand{font-size:16px}.panel{padding:24px 16px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand"><span class="pulse"></span>NAGRIK WAR ROOM</div>
+  <div class="nav-right">
+    <div class="nav-time" id="clock"></div>
+    <div class="nav-live">LIVE INTEL</div>
+  </div>
+</nav>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tn active" onclick="showTab('t-hero')"><span class="ti">🏠</span>WAR ROOM</button>
+  <button class="tn" onclick="showTab('t-wards')"><span class="ti">🎯</span>TOP 50 WARDS</button>
+  <button class="tn" onclick="showTab('t-clusters')"><span class="ti">🗺</span>CLUSTERS</button>
+  <button class="tn" onclick="showTab('t-parties')"><span class="ti">⚡</span>PARTY ANALYSIS</button>
+  <button class="tn" onclick="showTab('t-griev')"><span class="ti">🔥</span>GRIEVANCES</button>
+  <button class="tn" onclick="showTab('t-demo')"><span class="ti">👥</span>DEMOGRAPHICS</button>
+  <button class="tn" onclick="showTab('t-social')"><span class="ti">💬</span>SOCIAL PULSE</button>
+  <button class="tn" onclick="showTab('t-res')"><span class="ti">🔄</span>RESERVATION MATRIX</button>
+  <button class="tn" onclick="showTab('t-cand')"><span class="ti">🧩</span>CANDIDATE CRITERIA</button>
+  <button class="tn" onclick="showTab('t-alliance')"><span class="ti">🤝</span>ALLIANCE MAP</button>
+  <button class="tn" onclick="showTab('t-all250')"><span class="ti">📊</span>ALL 250 WARDS</button>
+  <button class="tn" onclick="showTab('t-live')" id="live-tab-btn"><span class="ti">🔴</span>LIVE INTEL TRACKER</button>
+</div>
+
+<!-- ─── PANEL 1: WAR ROOM ─── -->
+<div id="t-hero" class="panel active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">CLASSIFIED POLITICAL INTELLIGENCE <span class="etag">DELHI MCD 2027</span><span class="etag">50-WARD STRATEGY</span></div>
+      <h1 class="htitle"><span class="l1">NAGRIK</span><span class="l2">WAR ROOM</span><span class="l3">DELHI MCD 2027 BREAKTHROUGH STRATEGY</span></h1>
+      <div class="hstats">
+        <div class="hstat"><span class="hval" id="c1">0</span><span class="hlab">Total MCD Wards</span></div>
+        <div class="hstat"><span class="hval" id="c2">0</span><span class="hlab">NAGRIK Target Wards</span></div>
+        <div class="hstat"><span class="hval b" id="c3">0</span><span class="hlab">Sub-500 Margin Wards</span></div>
+        <div class="hstat"><span class="hval g" id="c4">0%</span><span class="hlab">Avg Winner Representativeness</span></div>
+        <div class="hstat"><span class="hval a" id="c5">0</span><span class="hlab">Avg Votes to Win</span></div>
+        <div class="hstat"><span class="hval p" id="c6">0</span><span class="hlab">AAP Seats Lost Since 2022</span></div>
+        <div class="hstat"><span class="hval" id="c7">0%</span><span class="hlab">Bypoll Turnout Collapse</span></div>
+        <div class="hstat"><span class="hval g" id="c8">0</span><span class="hlab">Waterlogging Hotspots</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1500px;margin:0 auto">
+    <div class="div"></div>
+    <div class="sh"><div class="sey">THE STRUCTURAL OPENING</div><h2 class="stitle">WHY <span class="acc">2027</span> IS WINNABLE NOW</h2><div class="sdesc">Three converging forces create the most open municipal election Delhi has seen since AAP's 2013 debut.</div></div>
+    <div class="ogg">
+      <div class="ogi s"><span class="onum s">35</span><div class="olab">AAP Councillors Lost Since 2022</div><div class="osub">134→99 via IVP split, Assembly cross-overs & RS exodus April 2026. Organizational spine broken.</div></div>
+      <div class="ogi b"><span class="onum b">30</span><div class="olab">Wards Won by Under 500 Votes</div><div class="osub">Ultra-narrow margins. 5,000 fresh mobilized NAGRIK voters flips 12+ of these wards outright.</div></div>
+      <div class="ogi a"><span class="onum a">24%</span><div class="olab">Avg Winner Representativeness</div><div class="osub">ADR 2022: 88% of winners polled under 30% of registered voters. Democracy's failure = NAGRIK's opening.</div></div>
+      <div class="ogi g"><span class="onum g">38%</span><div class="olab">Bypoll Turnout Collapse (Dec 2025)</div><div class="osub">Down from 50%. Disengagement is at a peak — a civic mobilization play wins on this terrain.</div></div>
+      <div class="ogi r"><span class="onum r">445</span><div class="olab">Waterlogging Hotspots 2025</div><div class="osub">Up from prior years. Both AAP & BJP own this failure. NAGRIK is the only clean slate.</div></div>
+      <div class="ogi p"><span class="onum p">88%</span><div class="olab">Winners Polled Under 30% Share</div><div class="osub">220 of 250 winners were elected by under 30% of their ward electorate — a legitimacy vacuum.</div></div>
+    </div>
+    <div class="hbox"><p><strong>THE SINGULAR INSIGHT:</strong> Delhi MCD 2027 is structurally the most winnable big-city election in India for a clean civic-platform challenger right now. NAGRIK needs only <strong>10,000–14,000 hard votes</strong> to win the average ward. The question is not <em>if</em> winning is possible, but <em>which 50–60 wards maximize seats.</em></p></div>
+    <div class="g2" style="margin-top:24px">
+      <div class="cw"><div class="ct">MCD SEAT DISTRIBUTION — 2022 VS APR 2026 REALITY</div><canvas id="ch-seats" height="200"></canvas></div>
+      <div class="cw"><div class="ct">2022 MARGIN DISTRIBUTION ACROSS 250 WARDS</div><canvas id="ch-margins" height="200"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PANEL 2: TOP 50 WARDS ─── -->
+<div id="t-wards" class="panel">
+  <div class="sh"><div class="sey">WINNABILITY INTELLIGENCE</div><h2 class="stitle">TOP <span class="acc">50</span> TARGET WARDS</h2><div class="sdesc">Composite score: margin (40%) + winner share (25%) + demographic fit (20%) + resource efficiency (15%).</div></div>
+  <div style="display:flex;gap:4px;background:var(--deep);border:1px solid var(--bs);border-radius:8px;padding:4px;width:fit-content;margin-bottom:24px">
+    <button class="live-btn active" onclick="switchTier('w1',this)">🔴 TIER 1 — TOP 20</button>
+    <button class="live-btn" onclick="switchTier('w2',this)">🔵 TIER 2 — NEXT 20</button>
+    <button class="live-btn" onclick="switchTier('w3',this)">🟢 TIER 3 — NEXT 10</button>
+  </div>
+  <div id="w1">
+    <div class="th t1"><div class="tl">TIER 1 — MAXIMUM PRIORITY</div><div class="td-s">Wards 1–20 • Full organizational deployment • 120–200 volunteers/ward</div></div>
+    <div class="wtw"><div class="ts"><table class="wt"><thead><tr><th>RANK</th><th>WARD NAME (NO.)</th><th>2022 WINNER / PARTY</th><th>MARGIN</th><th>WIN SCORE</th><th>ZONE</th><th>RES 2022</th><th>RES 2027</th><th>KEY GRIEVANCE</th><th>VOTER PROFILE</th><th>NAGRIK ANGLE</th></tr></thead><tbody id="tb1"></tbody></table></div></div>
+  </div>
+  <div id="w2" style="display:none">
+    <div class="th t2"><div class="tl">TIER 2 — HIGH PRIORITY</div><div class="td-s">Wards 21–40 • Strategic deployment • 80–120 volunteers/ward</div></div>
+    <div class="wtw"><div class="ts"><table class="wt"><thead><tr><th>RANK</th><th>WARD NAME (NO.)</th><th>2022 WINNER / PARTY</th><th>MARGIN</th><th>WIN SCORE</th><th>ZONE</th><th>RES 2022</th><th>RES 2027</th><th>KEY GRIEVANCE</th><th>VOTER PROFILE</th><th>NAGRIK ANGLE</th></tr></thead><tbody id="tb2"></tbody></table></div></div>
+  </div>
+  <div id="w3" style="display:none">
+    <div class="th t3"><div class="tl">TIER 3 — STRATEGIC PRESENCE</div><div class="td-s">Wards 41–50 • Symbolic contestation • 50–80 volunteers/ward</div></div>
+    <div class="wtw"><div class="ts"><table class="wt"><thead><tr><th>RANK</th><th>WARD NAME (NO.)</th><th>2022 WINNER / PARTY</th><th>MARGIN</th><th>WIN SCORE</th><th>ZONE</th><th>RES 2022</th><th>RES 2027</th><th>KEY GRIEVANCE</th><th>VOTER PROFILE</th><th>NAGRIK ANGLE</th></tr></thead><tbody id="tb3"></tbody></table></div></div>
+  </div>
+</div>
+
+<!-- ─── PANEL 3: CLUSTERS ─── -->
+<div id="t-clusters" class="panel">
+  <div class="sh"><div class="sey">GROUND EFFICIENCY</div><h2 class="stitle">5 GEOGRAPHIC <span class="acc">CLUSTERS</span></h2><div class="sdesc">One ground team covers 4–6 contiguous wards. These clusters maximize seats per volunteer through shared RWA networks and unified grievance narratives.</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px" id="clusters-wrap"></div>
+  <div class="div"></div>
+  <div class="cw"><div class="ct">CLUSTER COMPARISON — SEAT POTENTIAL VS WARD COUNT</div><canvas id="ch-cluster" height="160"></canvas></div>
+</div>
+
+<!-- ─── PANEL 4: PARTY ANALYSIS ─── -->
+<div id="t-parties" class="panel">
+  <div class="sh"><div class="sey">OPPOSITION INTELLIGENCE</div><h2 class="stitle">PARTY <span class="acc">ANALYSIS</span></h2><div class="sdesc">Understanding AAP's collapse, BJP's governance failures, IVP's fracture dynamics, and INC's limited revival is essential to ward-level strategy.</div></div>
+  <div class="party-grid" id="party-wrap"></div>
+  <div class="div"></div>
+  <div class="g2">
+    <div class="cw"><div class="ct">AAP SEAT COLLAPSE TRAJECTORY</div><canvas id="ch-aap" height="200"></canvas></div>
+    <div class="cw"><div class="ct">MCD DEC 2025 BYPOLL RESULTS (12 WARDS)</div><canvas id="ch-bypoll" height="200"></canvas></div>
+  </div>
+  <div class="hbox r" style="margin-top:24px"><p><strong>KEY INSIGHT:</strong> The April 2026 Rajya Sabha exodus (Raghav Chadha, Sandeep Pathak, Swati Maliwal, Harbhajan Singh merging into BJP) effectively ended AAP as a national political force. At the MCD level, the party that won 134 seats in Dec 2022 has functionally no organizational backbone left. <strong>The orphaned AAP voter is NAGRIK's single largest opportunity.</strong></p></div>
+  <div class="hbox" style="margin-top:12px"><p><strong>BJP GOVERNANCE SCORECARD (Feb 2025 – Apr 2026):</strong> Cloud-seeding failure (Nov 2025, ₹4Cr wasted, publicly mocked), Yamuna "plastic river" for PM's Chhath visit, Mahila Samriddhi Yojana ₹2,500/month unfulfilled, ₹500 LPG cylinder promise unmet, CM Gupta residence ₹60L renovation controversy (reversed after media exposure), physical assault at Jansunwai Aug 2025. <strong>The honeymoon ended within 8 months.</strong></p></div>
+</div>
+
+<!-- ─── PANEL 5: GRIEVANCES ─── -->
+<div id="t-griev" class="panel">
+  <div class="sh"><div class="sey">CAMPAIGN AMMUNITION</div><h2 class="stitle">CIVIC <span class="acc">GRIEVANCE</span> INTELLIGENCE</h2><div class="sdesc">Six issues meet the test: bipartisan failures, hard data, emotional resonance across class, ownable by a clean civic platform.</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px" id="griev-wrap"></div>
+  <div class="div"></div>
+  <div class="hbox"><p><strong>CAMPAIGN FRAME FOR ALL 6 ISSUES:</strong> "AAP promised. BJP excused. Both failed. NAGRIK delivers accountability." — This three-part frame works on every issue from garbage mountains to councillor absenteeism, because neither party can claim to have resolved the problem in the period they controlled MCD. <strong>Use the Arun Sirsa quote as a campaign asset:</strong> "Can't fix 10 years in 8 months" — a sitting Leader of Opposition admitting governance failure.</p></div>
+  <div class="g2" style="margin-top:24px">
+    <div class="cw"><div class="ct">CIVIC COMPLAINT VOLUME (MCD-311 APP) BY CATEGORY</div><canvas id="ch-complaints" height="200"></canvas></div>
+    <div class="cw"><div class="ct">GRIEVANCE INTENSITY BY WARD TYPE</div><canvas id="ch-grief" height="200"></canvas></div>
+  </div>
+</div>
+
+<!-- ─── PANEL 6: DEMOGRAPHICS ─── -->
+<div id="t-demo" class="panel">
+  <div class="sh"><div class="sey">VOTER INTELLIGENCE</div><h2 class="stitle">DEMOGRAPHIC <span class="acc">PROFILE</span></h2><div class="sdesc">Understanding who votes, where they live, and what moves them is the foundation of NAGRIK's ward-level strategy.</div></div>
+  <div class="demo-grid" id="demo-wrap"></div>
+  <div class="div"></div>
+  <div class="hbox g"><p><strong>NAGRIK'S CORE VOTER:</strong> The 28–45 year-old salaried or self-employed urban resident in DDA flats, sectoral colonies, or first-generation cooperative housing. 12+ years education. Smartphone-native. English-Hindi bilingual. Historically AAP-curious but post-2024 deeply disillusioned with both parties. <strong>This voter is politically homeless right now.</strong> NAGRIK is built for them.</p></div>
+  <div class="g2" style="margin-top:24px">
+    <div class="cw"><div class="ct">NAGRIK TARGET VOTER BREAKDOWN</div><canvas id="ch-voter" height="200"></canvas></div>
+    <div class="cw"><div class="ct">WARD-TYPE TURNOUT PATTERNS (2022)</div><canvas id="ch-turnout" height="200"></canvas></div>
+  </div>
+  <div class="div"></div>
+  <div class="sh"><div class="sey">GEOGRAPHIC VOTER SEGMENTS</div><h2 class="stitle" style="font-size:32px">WHERE <span class="acc">NAGRIK'S</span> VOTERS LIVE</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--elec);margin-bottom:10px">🏢 DDA SECTORIZED FLATS</div><div style="font-size:12px;color:var(--g3);line-height:1.7">Dwarka Sectors 1–23, Rohini Sectors 1–22, Mayur Vihar Ph-I/II/III, Vasant Kunj, Paschim Vihar. Organized RWA federations. Civic accountability demand is highest here. <strong style="color:var(--w)">Cluster 1, 2, 4 targets.</strong></div></div>
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--saffron);margin-bottom:10px">🎓 YOUTH / STUDENT POCKETS</div><div style="font-size:12px;color:var(--g3);line-height:1.7">Mukherjee Nagar (UPSC hub, ~60K aspirants), Kamla Nagar, Rajinder Nagar, Hauz Khas Village, Munirka, Civil Lines. Highest new voter registration. First-time voters break loyalty patterns. <strong style="color:var(--w)">Ward 13, 84, 148 targets.</strong></div></div>
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--amber);margin-bottom:10px">👩 EDUCATED PROFESSIONAL BELT</div><div style="font-size:12px;color:var(--g3);line-height:1.7">CR Park, Greater Kailash, Green Park, Malviya Nagar, Vasant Vihar, Andrews Ganj, Defence Colony. Highest per-capita income. Low turnout = tiny vote pools. RWA (URJA 2,500+ bodies) is organized. <strong style="color:var(--w)">Cluster 1 targets.</strong></div></div>
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px">🏘 PURVANCHALI MIGRANT BELT</div><div style="font-size:12px;color:var(--g3);line-height:1.7">Sangam Vihar, Deoli, Burari, Nand Nagri, Nehru Vihar, Kirari, Uttam Nagar, Badarpur. AAP's 2013 founding base. Now feeling the most betrayed. Service delivery anger is raw. <strong style="color:var(--w)">Cluster 5 targets.</strong></div></div>
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--purple);margin-bottom:10px">👷 ASPIRATIONAL WORKING CLASS</div><div style="font-size:12px;color:var(--g3);line-height:1.7">Pandav Nagar, Mandawali, Patparganj, IP Extension, Geeta Colony, Laxmi Nagar, Shahdara. First-generation urban. DDA lottery winners. Waterlogging and dengue are primary grievances. <strong style="color:var(--w)">Cluster 3 targets.</strong></div></div>
+    <div class="card"><div style="font-family:var(--fc);font-size:14px;font-weight:700;color:var(--red);margin-bottom:10px">⚠ SC COMMUNITY BELT</div><div style="font-size:12px;color:var(--g3);line-height:1.7">42 reserved wards. SC community has been a BJP-AAP football for 15 years with minimal delivery. SC women candidates for SC-Women wards must be recruited by Jan 2027. <strong style="color:var(--w)">Requires Dalit woman leadership pipeline.</strong></div></div>
+  </div>
+</div>
+
+<!-- ─── PANEL 7: SOCIAL PULSE ─── -->
+<div id="t-social" class="panel">
+  <div class="sh"><div class="sey">DIGITAL INTELLIGENCE</div><h2 class="stitle">SOCIAL <span class="acc">PULSE</span></h2><div class="sdesc">Aggregated sentiment from Twitter/X, Reddit r/delhi, Google reviews (MCD-311), housing society forums, and news comments (Jan–Apr 2026).</div></div>
+  <div class="live-stat-row">
+    <div class="live-stat"><span class="live-stat-val" style="color:var(--red)">2.8L</span><div class="live-stat-lab">YAMUNA MEME IMPRESSIONS</div></div>
+    <div class="live-stat"><span class="live-stat-val" style="color:var(--amber)">2.1★</span><div class="live-stat-lab">MCD-311 APP RATING</div></div>
+    <div class="live-stat"><span class="live-stat-val" style="color:var(--green)">78%</span><div class="live-stat-lab">NEGATIVE MCD SENTIMENT</div></div>
+    <div class="live-stat"><span class="live-stat-val" style="color:var(--elec)">18 days</span><div class="live-stat-lab">AVG COMPLAINT RESPONSE</div></div>
+  </div>
+  <div class="ins-grid" id="social-wrap"></div>
+  <div class="div"></div>
+  <div class="cw"><div class="ct">SENTIMENT BREAKDOWN BY TOPIC (TWITTER/X + REDDIT, JAN–APR 2026)</div><canvas id="ch-sentiment" height="160"></canvas></div>
+</div>
+
+<!-- ─── PANEL 8: RESERVATION ─── -->
+<div id="t-res" class="panel">
+  <div class="sh"><div class="sey">CANDIDATE PLANNING</div><h2 class="stitle">RESERVATION <span class="acc">MATRIX</span> 2022→2027</h2><div class="sdesc">~50% of target wards change category. Pre-recruit 30+ credible female candidates by Jan 2027.</div></div>
+  <div class="g2">
+    <div>
+      <div class="cw" style="margin-bottom:16px"><div class="ct">2022 RESERVATION BREAKDOWN (250 WARDS)</div><canvas id="ch-res" height="200"></canvas></div>
+      <div class="card hi">
+        <div style="font-family:var(--fc);font-size:13px;font-weight:700;color:var(--saffron);margin-bottom:10px;letter-spacing:1px">2027 ROTATION RULES</div>
+        <div style="font-size:12px;color:var(--g3);line-height:1.9">
+          DMC Act 1957 — 42 SC seats locked by Census 2011:<br>
+          • 2022 SC-Open (21) → 2027 SC-Women<br>
+          • 2022 SC-Women (21) → 2027 SC-Open<br>
+          • 2022 Gen-Women (~83) → ~50% open to General<br>
+          • ~83 Open wards → become Women-reserved<br><br>
+          <strong style="color:var(--amber)">NET IMPACT:</strong> ~120 wards change. Finalize female pipeline by <strong style="color:var(--saffron)">Jan 2027</strong>.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--fc);font-size:13px;font-weight:700;color:var(--w);margin-bottom:12px;letter-spacing:2px">▲ WARDS LIKELY TO OPEN (Women → General in 2027)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px" id="op-wards"></div>
+      <div style="font-family:var(--fc);font-size:13px;font-weight:700;color:var(--w);margin-bottom:12px;letter-spacing:2px">▼ WARDS LIKELY TO CLOSE (General → Women in 2027)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px" id="cl-wards"></div>
+      <div class="cw" style="margin-top:12px">
+        <div class="ct">FEMALE CANDIDATE PIPELINE</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+          <div style="background:var(--deep);padding:12px;border-radius:4px"><div style="font-family:var(--fd);font-size:28px;color:var(--saffron)">30+</div><div style="font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px">CANDIDATES NEEDED</div></div>
+          <div style="background:var(--deep);padding:12px;border-radius:4px"><div style="font-family:var(--fd);font-size:28px;color:var(--amber)">JAN '27</div><div style="font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px">DEADLINE</div></div>
+          <div style="background:var(--deep);padding:12px;border-radius:4px"><div style="font-family:var(--fd);font-size:28px;color:var(--green)">5+ YR</div><div style="font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px">WARD RESIDENT RULE</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="div"></div>
+  <div style="font-family:var(--fc);font-size:18px;font-weight:700;color:var(--w);margin-bottom:16px;letter-spacing:1px">WARD-BY-WARD RESERVATION TRACKER (TOP 50 TARGETS)</div>
+  <div class="wtw"><div class="ts"><table class="wt"><thead><tr><th>WARD</th><th>NO.</th><th>RES 2022</th><th>PROJECTED 2027</th><th>CHANGE?</th><th>ACTION REQUIRED</th></tr></thead><tbody id="res-tbody"></tbody></table></div></div>
+</div>
+
+<!-- ─── PANEL 9: CANDIDATE CRITERIA ─── -->
+<div id="t-cand" class="panel">
+  <div class="sh"><div class="sey">FIELD OPERATIONS</div><h2 class="stitle">CANDIDATE <span class="acc">CRITERIA</span></h2><div class="sdesc">The deepest lesson from AAP 2013: civic credibility precedes candidacy by 12–18 months. The movement creates the candidate, not the other way around.</div></div>
+  <div class="crit-grid" id="crit-wrap"></div>
+  <div class="div"></div>
+  <div class="hbox"><p><strong>NON-NEGOTIABLES:</strong> Every NAGRIK candidate must have lived in their ward for <strong>5+ years</strong>. Candidacy must emerge from ward-level civic activity (RWA engagement, grievance redressal, local event leadership) — not from external designation. Candidates who cannot name the 5 top civic complaints of their ward, 3 active RWA presidents, and the ward's 2022 winning margin should not be fielded.</p></div>
+  <div class="div"></div>
+  <div class="sh"><div class="sey">PROFILE SCORING SYSTEM</div><h2 class="stitle" style="font-size:32px">CANDIDATE <span class="acc">SCORE CARD</span></h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px" id="scorecard-wrap"></div>
+</div>
+
+<!-- ─── PANEL 10: ALLIANCE MAP ─── -->
+<div id="t-alliance" class="panel">
+  <div class="sh"><div class="sey">ECOSYSTEM STRATEGY</div><h2 class="stitle">ALLIANCE <span class="acc">MAP</span></h2><div class="sdesc">NAGRIK must build institutional alliances with civic organizations, RWA federations, and civil society groups — not with political parties at this stage.</div></div>
+  <div id="alliance-wrap"></div>
+  <div class="div"></div>
+  <div class="hbox g"><p><strong>ALLIANCE PRINCIPLE:</strong> NAGRIK allies with <em>movements</em>, not parties. IVP's 16 councillors are a tactical resource — their organizational infrastructure in specific wards may be co-opted through policy alignment on MCD accountability. But formal electoral alliance with IVP is premature until NAGRIK has at least 8–10 seats of its own as leverage. <strong>Build ground strength first, negotiate from a position of strength later.</strong></p></div>
+  <div class="hbox r"><p><strong>ALLIANCE TO AVOID:</strong> Any formal tie-up with AAP (dead brand), BJP (incumbency liability), or INC (no organizational depth at ward level). The NAGRIK brand must remain completely untainted by association with the "old order" — this is its single most valuable asset entering 2027.</p></div>
+</div>
+
+<!-- ─── PANEL 11: ALL 250 ─── -->
+<div id="t-all250" class="panel">
+  <div class="sh"><div class="sey">COMPLETE DATABASE</div><h2 class="stitle">ALL <span class="acc">250</span> WARDS</h2><div class="sdesc">Full 2022 MCD ward data with NAGRIK priority classification. Search and filter.</div></div>
+  <div class="search-bar">
+    <input class="si" id="ws" placeholder="🔍  Search ward name, party, zone, notes..." oninput="fw()">
+    <select class="fs" id="pf" onchange="fw()"><option value="">All Parties</option><option>AAP</option><option>BJP</option><option>INC</option><option>IVP</option><option>IND</option></select>
+    <select class="fs" id="zf" onchange="fw()"><option value="">All Zones</option><option>North</option><option>NW</option><option>West</option><option>SW</option><option>South</option><option>SE</option><option>East</option><option>NE</option><option>Central</option></select>
+    <select class="fs" id="prf" onchange="fw()"><option value="">All Priority</option><option>TIER 1</option><option>TIER 2</option><option>TIER 3</option><option>AVOID</option><option>MONITOR</option></select>
+    <span class="rc" id="rc2">Showing all 250 wards</span>
+  </div>
+  <div class="wtw"><div class="ts" style="max-height:700px"><table class="wt"><thead><tr><th>#</th><th>WARD NAME</th><th>ZONE</th><th>PARTY</th><th>2022 MARGIN</th><th>TURNOUT</th><th>RES 2022</th><th>PRIORITY</th><th>NOTES</th></tr></thead><tbody id="all-tb"></tbody></table></div></div>
+</div>
+
+<!-- ─── PANEL 12: LIVE INTEL TRACKER ─── -->
+<div id="t-live" class="panel">
+  <div class="live-header">
+    <span class="live-dot"></span>
+    <span class="live-label">LIVE INTEL TRACKER</span>
+    <span class="live-sub" id="last-fetch">NOT YET FETCHED</span>
+  </div>
+  <div class="hbox b" style="margin-bottom:20px"><p><strong>HOW THIS WORKS:</strong> This tracker uses AI-powered live search to fetch current intelligence on Delhi MCD politics, AAP/BJP governance failures, civic grievances, and social sentiment — directly relevant to NAGRIK's ward strategy. Select a topic and click <strong>FETCH INTEL</strong> to get real-time analysis.</p></div>
+  <div class="live-controls">
+    <button class="live-btn active" onclick="setTopic(this,'Delhi MCD 2027 election news governance failure civic grievances')">🏙 MCD GOVERNANCE</button>
+    <button class="live-btn" onclick="setTopic(this,'AAP Aam Aadmi Party collapse Delhi 2026 councillors defection IVP')">⚡ AAP COLLAPSE</button>
+    <button class="live-btn" onclick="setTopic(this,'BJP Delhi municipal corporation Rekha Gupta governance failures promises 2025 2026')">🔶 BJP FAILURES</button>
+    <button class="live-btn" onclick="setTopic(this,'Delhi waterlogging pollution landfill Ghazipur Okhla Bhalswa 2025 2026')">🌊 CIVIC CRISIS</button>
+    <button class="live-btn" onclick="setTopic(this,'Delhi MCD RWA resident welfare association protest grievance 2026')">🏘 RWA PULSE</button>
+    <button class="live-btn" onclick="setTopic(this,'Delhi political news IVP Indraprastha Vikas Party MCD councillors 2026')">🔀 IVP DYNAMICS</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+    <button onclick="fetchIntel()" style="padding:10px 28px;background:var(--saffron);color:#000;border:none;border-radius:6px;font-family:var(--fc);font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:background .2s" id="fetch-btn">▶ FETCH INTEL</button>
+    <span style="font-family:var(--fm);font-size:11px;color:var(--g5)">Powered by AI Web Search</span>
+  </div>
+  <div class="live-stat-row" id="live-stats-row" style="display:none"></div>
+  <div id="live-feed" class="live-feed">
+    <div style="text-align:center;padding:60px;color:var(--g5)">
+      <div style="font-family:var(--fd);font-size:36px;color:var(--g7);margin-bottom:12px">SELECT TOPIC → FETCH INTEL</div>
+      <div style="font-family:var(--fc);font-size:13px">Choose a topic above and click FETCH INTEL to load live political intelligence</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="fb">NAGRIK WAR ROOM</div>
+  <div class="fm2">DELHI MCD 2027 INTELLIGENCE DASHBOARD • FOR INTERNAL STRATEGY USE • PMJC CENTRE FOR URBAN POLICY & INTELLIGENCE</div>
+  <div style="margin-top:8px;font-family:var(--fm);font-size:9px;color:var(--g7)">Sources: SEC Delhi 2022, ADR India, Praja Foundation, Wikipedia, CNN, Business Standard, The Federal, India TV News, ETV Bharat</div>
+</footer>
+
+<script>
+// ──────────── CLOCK ────────────
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  IST';
+}
+tick(); setInterval(tick,1000);
+
+// ──────────── TAB NAVIGATION ────────────
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tn').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx=['t-hero','t-wards','t-clusters','t-parties','t-griev','t-demo','t-social','t-res','t-cand','t-alliance','t-all250','t-live'].indexOf(id);
+  document.querySelectorAll('.tn')[idx]?.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchTier(id,btn){
+  ['w1','w2','w3'].forEach(w=>document.getElementById(w).style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.live-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ──────────── BADGE HELPERS ────────────
+const PB={AAP:'ba',BJP:'bb',INC:'bi',IVP:'bv',IND:'bn',BYPOLL:'bn'};
+const pb=p=>`<span class="badge ${PB[p]||'bn'}">${p}</span>`;
+const rb2=r=>{if(!r)return'<span class="rt rg">GEN</span>';const m={'General':'<span class="rt rg">GEN</span>','General-Women':'<span class="rt rgw">GEN-W</span>','SC':'<span class="rt rsc">SC</span>','SC-Women':'<span class="rt rscw">SC-W</span>'};return m[r]||`<span class="rt rg">${r}</span>`};
+const mc2=m=>{if(!m)return'<span class="mc me">—</span>';const c=m<200?'ex':m<600?'hi':m<1500?'me':'lo';return`<span class="mc ${c}">${m.toLocaleString()}</span>`};
+const sb2=(s,t)=>`<div class="sb-w"><div class="sb"><div class="sf ${t}" style="width:${s*10}%"></div></div><span class="sn">${s}</span></div>`;
+
+// ──────────── DATA ────────────
+const T1=[
+  {r:1,n:"Chitaranjan Park",no:171,w:"Ashu Thakur",p:"AAP",m:44,s:9.8,z:"South",r22:"General-Women",r27:"General",g:"RWA Neglect",demo:"Bengali professional / RWA-active",a:"Lowest margin in Delhi. Dense educated professionals. URJA-aligned. Perfect NAGRIK profile."},
+  {r:2,n:"Nand Nagri",no:220,w:"Ramesh Bisaiya",p:"AAP",m:54,s:9.7,z:"East",r22:"General",r27:"Women",g:"Waterlogging",demo:"Trans-Yamuna working class",a:"2nd lowest margin. Trans-Yamuna AAP voter base fracturing. Annual flooding = primary anger."},
+  {r:3,n:"Burari",no:6,w:"Anil Tyagi",p:"BJP",m:173,s:9.5,z:"North",r22:"General",r27:"Women",g:"NOTA Protest",demo:"Purvanchali migrant",a:"NOTA 386 > margin 173. Voted 'none of the above' — perfect NAGRIK entry point."},
+  {r:4,n:"Molarband",no:181,w:"Nikhil Chaprana",p:"IVP",m:127,s:9.4,z:"SE",r22:"SC-Women",r27:"SC",g:"Drainage/Encroachment",demo:"DDA flat / unauthorized colony",a:"IVP defector. Both AAP legacy & IVP tainted. SC seat opening creates fresh NAGRIK slate."},
+  {r:5,n:"Alipur",no:4,w:"Anil Yadav",p:"BJP",m:91,s:9.3,z:"North",r22:"SC",r27:"SC-Women",g:"Landfill Proximity",demo:"Outer Delhi OBC/SC migrant",a:"Outer Delhi. NOTA significant. Bhalswa landfill fire incidents dominate ward anger."},
+  {r:6,n:"Shakur Pur",no:62,w:"Sushma Devi",p:"BJP",m:104,s:9.2,z:"NW",r22:"SC-Women",r27:"SC",g:"Stray Dogs / Roads",demo:"SC community / low-income salaried",a:"SC Opens to SC-General. BJP & AAP both weak on stray dog menace. Compact electorate."},
+  {r:7,n:"Daryaganj",no:142,w:"Sarika Chaudhary",p:"AAP",m:244,s:9.1,z:"Central",r22:"General",r27:"Women",g:"Old Delhi Neglect",demo:"Old Delhi professional / artisan",a:"Delhi's smallest electorate (42,000). Just ~6,700 votes wins. Shelly Oberoi brand tainted."},
+  {r:8,n:"East Patel Nagar",no:86,w:"Shelly Oberoi",p:"AAP",m:269,s:9.0,z:"West",r22:"General",r27:"Women",g:"Waterlogging/Roads",demo:"Mid-income salaried",a:"Ex-Delhi Mayor. Liquor scam adjacency makes this ward a prime anti-incumbent target."},
+  {r:9,n:"Madanpur Khadar East",no:185,w:"Praveen Kumar",p:"BJP",m:311,s:8.9,z:"SE",r22:"SC",r27:"SC-Women",g:"Sewerage/Flooding",demo:"Dalit migrant community",a:"Defected AAP→BJP. Both parties tainted. SC-Women 2027 = fresh NAGRIK slate opportunity."},
+  {r:10,n:"Rohini-B",no:22,w:"Suman Anil Rana",p:"IVP",m:312,s:8.8,z:"NW",r22:"General-Women",r27:"General",g:"RWA Governance / Parking",demo:"Punjabi middle class / DDA flats",a:"IVP defector. Opens General. Rohini RWA Federation politically unattached."},
+  {r:11,n:"Adarsh Nagar",no:15,w:"Mukesh Goel",p:"IVP",m:187,s:8.7,z:"North",r22:"General",r27:"Women",g:"Civic Accountability",demo:"Mixed urban / small trader",a:"IVP president's ward. Becomes Women-reserved — Goel himself ineligible. Pre-recruit woman now."},
+  {r:12,n:"Mahipalpur",no:133,w:"Inderjeet Sehrawat",p:"BJP",m:271,s:8.6,z:"SW",r22:"General",r27:"Women",g:"Airport-zone Neglect",demo:"Airport-belt / migrant service workers",a:"LOWEST WINNER SHARE IN DELHI — 29.6%. Extreme fragmentation. BJP incumbent ineligible 2027."},
+  {r:13,n:"Mukherjee Nagar",no:13,w:"Raja Iqbal Singh",p:"BJP",m:577,s:8.5,z:"North",r22:"General",r27:"Women",g:"Student Welfare",demo:"UPSC aspirants / ~60K students",a:"Highest youth density in Delhi. NAGRIK's youth-tech-civic identity is unmatched here."},
+  {r:14,n:"Sangam Vihar-A",no:163,w:"Chandan Choudhary",p:"BJP",m:389,s:8.4,z:"South",r22:"General",r27:"Women",g:"Unauthorized Colony",demo:"Purvanchali unauthorized colony",a:"INC WON Dec 2025 bypoll. Proves ward is mobile. Asia's largest unauthorized colony."},
+  {r:15,n:"Hauz Khas",no:148,w:"Kamal Bhardwaj",p:"AAP",m:1273,s:8.3,z:"South",r22:"General-Women",r27:"General",g:"Low Engagement / RWA",demo:"Educated professionals / HK Village youth",a:"38.7% turnout. Only ~8,000 valid votes. NAGRIK needs 5,500 committed votes to win."},
+  {r:16,n:"Andrews Ganj",no:145,w:"Anita Basoya",p:"BJP",m:820,s:8.2,z:"South",r22:"General",r27:"Women",g:"Embassy-zone Neglect",demo:"Govt employees / bureaucrat-adjacent",a:"LOWEST TURNOUT in Delhi (33.8%). ~9,000 total valid votes. Women-reserved 2027."},
+  {r:17,n:"Keshopur",no:103,w:"Sanjay Choudhary",p:"BJP",m:176,s:8.2,z:"West",r22:"General",r27:"Women",g:"Industrial Waste / Roads",demo:"West Delhi Punjabi / lower middle",a:"Near Dhoolsiras landfill. Women-reserved 2027 — BJP incumbent ineligible."},
+  {r:18,n:"Pandav Nagar",no:200,w:"Sunita Chaudhary",p:"BJP",m:240,s:8.1,z:"East",r22:"General-Women",r27:"General",g:"Underpass Flooding",demo:"East Delhi salaried / DDA flats",a:"Delhi's most photographed annual flood: Pandav Nagar Underpass. Opens General 2027."},
+  {r:19,n:"Patparganj",no:197,w:"Renu Chaudhary",p:"BJP",m:403,s:8.0,z:"East",r22:"General",r27:"Women",g:"Sisodia Betrayal",demo:"East Delhi professional / DDA housing",a:"Sisodia's AC flipped to BJP by 28,702 votes Feb 2025. AAP intellectual base homeless."},
+  {r:20,n:"Nehru Vihar",no:244,w:"Rajeev Kumar",p:"BJP",m:356,s:7.9,z:"NE",r22:"General",r27:"Women",g:"Yamuna Flooding",demo:"Purvanchali migrant / lower middle",a:"Purvanchali belt. Mahila Samriddhi unfulfilled = alienated women voters."}
+];
+
+const T2=[
+  {r:21,n:"Rohtash Nagar",no:223,w:"Sanjay Singh",p:"AAP",m:372,s:7.8,z:"East",r22:"General",r27:"Women",g:"Waterlogging",demo:"Trans-Yamuna working class",a:"East Delhi AAP voter base fracturing. Waterlogging perennial."},
+  {r:22,n:"Guru Harkishan Nagar",no:48,w:"Vijay Pal",p:"BJP",m:375,s:7.7,z:"NW",r22:"SC",r27:"SC-Women",g:"SC Welfare Failure",demo:"SC community / lower middle",a:"SC ward flipping. BJP delivery failure. Recruit Dalit woman leader now."},
+  {r:23,n:"Bankner",no:2,w:"Rahul Dhanda",p:"AAP",m:378,s:7.7,z:"North",r22:"General",r27:"Women",g:"Rural-Urban Fringe",demo:"Outer North Delhi mixed",a:"AAP outer belt. Low turnout = mobilization opportunity."},
+  {r:24,n:"Hari Nagar Extension",no:183,w:"Nikhil Chaprana",p:"IVP",m:465,s:7.6,z:"SE",r22:"General",r27:"Women",g:"Unauthorized Colony",demo:"First-gen colony dwellers",a:"Independent was runner-up 2022. IVP defector vulnerable. Women-reserved 2027."},
+  {r:25,n:"IP Extension",no:205,w:"Rachna",p:"AAP",m:472,s:7.5,z:"East",r22:"SC",r27:"SC-Women",g:"DDA Governance",demo:"DDA flat / SC professional",a:"SC professional bloc. DDA flat federation active. AAP organizational absence."},
+  {r:26,n:"Madipur",no:93,w:"Sahil Gangwal",p:"AAP",m:625,s:7.4,z:"West",r22:"SC",r27:"SC-Women",g:"Waterlogging / Stray Dogs",demo:"SC community / lower-middle West",a:"INC was runner-up — three-way structure. SC-Women seat 2027."},
+  {r:27,n:"Sangam Park",no:67,w:"Rajesh Kumar",p:"BJP",m:230,s:7.4,z:"NW",r22:"SC-Women",r27:"SC",g:"Broken Roads / Drains",demo:"SC lower middle / working class",a:"Winner polled only 30% share. 4-way contest. SC seat opens."},
+  {r:28,n:"Deoli",no:161,w:"Ram Phool Yadav",p:"BJP",m:164,s:7.3,z:"South",r22:"General",r27:"Women",g:"Unauthorized Colony / Sewerage",demo:"Purvanchali unauthorized colony",a:"Part of Sangam Vihar-Deoli cluster. Both parties failed on regularization."},
+  {r:29,n:"Ashok Vihar",no:65,w:"Anita Jain",p:"BJP",m:156,s:7.3,z:"NW",r22:"General-Women",r27:"General",g:"Middle-class RWA Neglect",demo:"Middle class / RWA-active Punjabi",a:"Opens General. Middle-class RWA bloc. BJP woman incumbent ineligible."},
+  {r:30,n:"Raghubir Nagar",no:94,w:"Mamta Maan",p:"BJP",m:146,s:7.2,z:"West",r22:"SC-Women",r27:"SC",g:"SC Welfare / Infrastructure",demo:"SC community / West Delhi",a:"SC seat opens. BJP delivery failure. IVP fractures organizational support."},
+  {r:31,n:"Mandawali",no:199,w:"Devender Kumar",p:"BJP",m:186,s:7.2,z:"East",r22:"General",r27:"Women",g:"Waterlogging / Double-Swing",demo:"East Delhi mixed / first-gen urban",a:"Double-swing zone. Women-reserved. Patparganj AC overlay."},
+  {r:32,n:"Vasant Vihar",no:153,w:"Himani Jain",p:"IVP",m:680,s:7.1,z:"South",r22:"General-Women",r27:"General",g:"Embassy Belt Neglect",demo:"Embassy belt / senior professional",a:"IVP defector. Opens General. Educated anti-establishment voter pool."},
+  {r:33,n:"Nihal Vihar",no:47,w:"Varsha Garg",p:"INC",m:566,s:7.1,z:"West",r22:"General-Women",r27:"General",g:"West Delhi Infrastructure",demo:"West Delhi Punjabi / mixed",a:"INC holds — 3-way split opens. Opens General. INC weakness = NAGRIK opportunity."},
+  {r:34,n:"Baprola",no:111,w:"Rajesh Gehlot",p:"AAP",m:927,s:7.0,z:"West",r22:"General",r27:"Women",g:"Yamuna Flooding",demo:"Outer West mixed / first-gen",a:"IND was runner-up. Women reserved. NAGRIK as community-based civic leader."},
+  {r:35,n:"Nawada",no:114,w:"Vikas Agarwal",p:"AAP",m:521,s:7.0,z:"West",r22:"General",r27:"Women",g:"Uttam Nagar Waterlogging",demo:"West Delhi small trader / mixed",a:"Uttam Nagar belt. AAP organizational absence. Women-reserved 2027."},
+  {r:36,n:"Greater Kailash",no:173,w:"(Bypoll 2025)",p:"BYPOLL",m:null,s:6.9,z:"South",r22:"General",r27:"Women",g:"Low Engagement / Park",demo:"Upper-middle south Delhi professional",a:"Dec 2025 bypoll: 7.16% TURNOUT. 5,000 committed NAGRIK votes wins this. Women-reserved."},
+  {r:37,n:"R.K. Puram",no:152,w:"Dharamvir Singh",p:"BJP",m:820,s:6.9,z:"South",r22:"General",r27:"Women",g:"Govt Colony Neglect",demo:"Govt employees / senior bureaucrats",a:"Defector ward + Women-reserved 2027 = BJP incumbent ineligible. Open slate."},
+  {r:38,n:"Vasant Kunj",no:156,w:"Mohini Jandail",p:"BJP",m:754,s:6.8,z:"SW",r22:"General-Women",r27:"General",g:"Mall-Zone Civic Paradox",demo:"Upper-middle / DDA + migrant worker",a:"Opens General. Elite-migrant paradox. Civic infrastructure failure despite affluent image."},
+  {r:39,n:"Sidhartha Nagar",no:143,w:"Ramesh Kumar",p:"BJP",m:511,s:6.8,z:"Central",r22:"General",r27:"Women",g:"Old Delhi Fringe Neglect",demo:"Old Delhi mixed / artisan",a:"Central Delhi fringe. Women-reserved 2027. BJP incumbent ineligible."},
+  {r:40,n:"Munirka",no:151,w:"Jitendra S. Tomar",p:"AAP",m:925,s:6.7,z:"South",r22:"General-Women",r27:"General",g:"JNU-Adjacent Neglect",demo:"Student-professional / migrant",a:"Opens General. JNU-Munirka youth concentration. AAP intellectual brand collapsed."}
+];
+
+const T3=[
+  {r:41,n:"Geeta Colony",no:210,w:"Dharmender Dalal",p:"AAP",m:603,s:6.6,z:"East",r22:"SC",r27:"SC-Women",g:"Trans-Yamuna Infrastructure",demo:"East Delhi SC community",a:"INC runner-up. 3-way. SC-Women opens fresh slate."},
+  {r:42,n:"Lajpat Nagar",no:144,w:"Rakhi Birla",p:"BJP",m:1142,s:6.5,z:"South",r22:"SC-Women",r27:"SC",g:"Market Encroachment",demo:"South Delhi SC market community",a:"Rakhi Birla nationally known. SC seat opens. Profile recognition."},
+  {r:43,n:"Malviya Nagar",no:149,w:"Om Birla Jr.",p:"AAP",m:1270,s:6.4,z:"South",r22:"General-Women",r27:"General",g:"South Delhi RWA",demo:"South Delhi educated middle",a:"Opens General. South Delhi brand-building zone."},
+  {r:44,n:"Dilshad Garden",no:219,w:"Poonam Bhati",p:"BJP",m:731,s:6.3,z:"NE",r22:"General-Women",r27:"General",g:"East Delhi Waterlogging",demo:"East Delhi professional migrant",a:"Opens General. BJP women incumbent ineligible."},
+  {r:45,n:"Chirag Delhi",no:172,w:"Mukesh Kumar",p:"AAP",m:1052,s:6.2,z:"South",r22:"General",r27:"Women",g:"Connectivity / Parking",demo:"South Delhi mixed residential",a:"Women-reserved 2027. AAP incumbent ineligible."},
+  {r:46,n:"Model Town",no:68,w:"Manjeet S. Sirsa",p:"BJP",m:1175,s:6.2,z:"North",r22:"General",r27:"Women",g:"North Delhi Middle-class",demo:"North Delhi Punjabi middle class",a:"Women-reserved. Sirsa holds Assembly. Independent civic frustration."},
+  {r:47,n:"Kalkaji",no:175,w:"Raaj Kumari",p:"AAP",m:1389,s:6.1,z:"South",r22:"SC-Women",r27:"SC",g:"SC Community / Flooding",demo:"South Delhi SC community",a:"SC seat opens. Kalkaji AC heavily contested at Assembly level."},
+  {r:48,n:"Mehrauli",no:155,w:"Naresh Balyan",p:"AAP",m:1270,s:6.0,z:"SW",r22:"General",r27:"Women",g:"Qutub-zone Encroachment",demo:"SW Delhi mixed / village-urban",a:"Women-reserved 2027. NAGRIK symbolic presence in SW Delhi."},
+  {r:49,n:"Green Park",no:150,w:"Abhay Verma",p:"AAP",m:1629,s:5.9,z:"South",r22:"General-Women",r27:"General",g:"South Delhi RWA",demo:"Upper-middle educated south Delhi",a:"Opens General. South Delhi. AAP credibility destroyed in educated south."},
+  {r:50,n:"Vishwas Nagar",no:202,w:"Shyam Sunder Agarwal",p:"BJP",m:2040,s:5.8,z:"East",r22:"General",r27:"Women",g:"East Delhi Trader Anger",demo:"East Delhi trader community",a:"Tier 3 symbolic. Trader frustration growing. Women-reserved — BJP incumbent ineligible."}
+];
+
+function renderTier(data,tbid,tier){
+  const tb=document.getElementById(tbid);
+  if(!tb)return;
+  tb.innerHTML=data.map(w=>`<tr class="${tier}">
+    <td><span class="rb ${tier}">${w.r}</span></td>
+    <td><div class="wn">${w.n}</div><div class="wnm">#${w.no}</div></td>
+    <td>${pb(w.p)}</td>
+    <td>${mc2(w.m)}</td>
+    <td>${sb2(w.s,tier)}</td>
+    <td style="font-family:var(--fm);font-size:10px;color:var(--g5)">${w.z}</td>
+    <td>${rb2(w.r22)}</td>
+    <td>${rb2(w.r27)} <span style="font-size:9px;color:var(--amber)">${w.r22!==w.r27?'↻':''}</span></td>
+    <td><span class="itag">${w.g}</span></td>
+    <td><span class="dtag">${w.demo}</span></td>
+    <td style="font-size:11px;color:var(--g3);max-width:180px">${w.a}</td>
+  </tr>`).join('');
+}
+
+// CLUSTERS
+const CLUSTERS=[
+  {n:"01",name:"SOUTH DELHI EDUCATED BELT",wards:["Hauz Khas (148)","Malviya Nagar (149)","Green Park (150)","Munirka (151)","RK Puram (152)","Vasant Vihar (153)","Vasant Kunj (156)","CR Park (171)","GK (173)"],why:"Delhi's most educated cluster. RWA federations (URJA, 2,500+ bodies), ultra-low turnout (33–47%), tiny vote pools. Greater Kailash bypoll showed 7.16% turnout — a single committed voter bloc of 5,000 wins.",vol:"80–120",seats:"6–7"},
+  {n:"02",name:"DWARKA–NAJAFGARH CORRIDOR",wards:["Dwarka-A (120)","Dwarka-B (121)","Palam (130)","Mahipalpur (133)","Kapashera (135)","Deoli (161)","Uttam Nagar (114)"],why:"DDA sectoral flats with organized RWAs. Mahipalpur has Delhi's LOWEST winner share (29.6%). Kapashera needed only 4,586 total votes to win. Seema Kapoor, Dr. Nitin Kohli already demanding citizen oversight — pre-built NAGRIK allies.",vol:"100–140",seats:"4–5"},
+  {n:"03",name:"MAYUR VIHAR–PATPARGANJ CORRIDOR",wards:["Mayur Vihar Ph-I (191)","Trilokpuri-adj (196)","Patparganj (197)","Mandawali (199)","Pandav Nagar (200)","Preet Vihar (204)","IP Extension (205)"],why:"The Sisodia Legacy Belt. Patparganj AC flipped to BJP by 28,702 votes Feb 2025. Waterlogging at Pandav Nagar Underpass, Mayur Vihar Ph-II recurring. Mayur Vihar RWA Federation politically unattached.",vol:"100–150",seats:"3–5"},
+  {n:"04",name:"ROHINI SECTORAL MIDDLE CLASS",wards:["Adarsh Nagar (15)","Rohini-B (22)","Pitam Pura-A/B/C (51-53)","Rohini-C/D/E (54-58)","Shalimar Bagh A/B (56-57)"],why:"CM Rekha Gupta's former territory. IVP president Mukesh Goel's ward is here. Sarvodaya RWA and Maurya Enclave RWA are organized. 10 contiguous wards = maximum cluster efficiency for NAGRIK.",vol:"120–160",seats:"4–6"},
+  {n:"05",name:"SANGAM VIHAR–UNAUTHORIZED COLONY BELT",wards:["Sangam Vihar-A (163)","Sangam Vihar-B (164)","Sangam Vihar-C (165)","Madanpur Khadar (168)","Madanpur Khadar East (185)","Deoli (161)","Molarband (181)"],why:"Asia's largest unauthorized colony cluster. 50% without sewerage. INC won Sangam Vihar-A bypoll Dec 2025. AAP's 2013 founding territory — now the most betrayed community. NAGRIK inherits the protest vote.",vol:"80–110",seats:"3–4"}
+];
+
+function renderClusters(){
+  document.getElementById('clusters-wrap').innerHTML=CLUSTERS.map(c=>`<div class="cc">
+    <div class="cc-h"><div class="cc-num">${c.n}</div><div class="cc-name">${c.name}</div><div class="cc-wc">${c.wards.length} WARDS • TARGET: ${c.seats} SEATS</div></div>
+    <div class="cc-b">
+      <div class="cc-wlist">${c.wards.map(w=>`<span class="cc-wt">${w}</span>`).join('')}</div>
+      <div class="cc-why">${c.why}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+        <div style="background:var(--deep);padding:10px;border-radius:4px;text-align:center"><div style="font-family:var(--fd);font-size:18px;color:var(--saffron)">${c.vol}</div><div style="font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px">VOLUNTEERS/WARD</div></div>
+        <div style="background:var(--deep);padding:10px;border-radius:4px;text-align:center"><div style="font-family:var(--fd);font-size:18px;color:var(--green)">${c.seats}</div><div style="font-size:9px;color:var(--g5);font-family:var(--fc);letter-spacing:1px">TARGET SEATS</div></div>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+// PARTY ANALYSIS
+const PARTIES=[
+  {name:"AAP",color:"var(--saffron)",header:"ba",status:"ORGANIZATIONAL COLLAPSE",statusColor:"var(--red)",metrics:[
+    {l:"2022 Seats",v:"134",c:"pm-green"},{l:"Current Seats (Apr 2026)",v:"~99",c:"pm-red"},{l:"RS MPs Merged to BJP",v:"7/10",c:"pm-red"},
+    {l:"IVP Defectors",v:"15",c:"pm-red"},{l:"Dec 2025 Bypoll Performance",v:"3/12 wins",c:"pm-amber"},{l:"Organizational Spine",v:"BROKEN",c:"pm-red"}
+  ],verdict:"The AAP that won 134 MCD seats in 2022 no longer exists. Sandeep Bhardwaj suicide, Arvind Kejriwal's jail stint, Manish Sisodia's arrest, Atishi's Assembly defeat, and the RS exodus have destroyed the organization. At MCD level, councillor loyalty is completely fractured.",vc:"pv-aap"},
+  {name:"BJP",color:"var(--amber)",header:"bb",status:"HONEYMOON OVER",statusColor:"var(--amber)",metrics:[
+    {l:"2022 MCD Seats",v:"104",c:"pm-amber"},{l:"Current Seats (Apr 2026)",v:"~117",c:"pm-green"},{l:"Mayor Elected",v:"Apr 2026 (156/165)",c:"pm-green"},
+    {l:"Dec 2025 Bypoll Performance",v:"7/12 wins",c:"pm-amber"},{l:"Governance Promises Kept",v:"~2/8",c:"pm-red"},{l:"Cloud-Seeding Failure",v:"₹4Cr WASTED",c:"pm-red"}
+  ],verdict:"BJP controls the MCD House but its governance record in 14 months has broken its honeymoon. Cloud-seeding failure, fake Yamuna river, unfulfilled Mahila Samriddhi, CM's ₹60L residence controversy, and physical assault at Jansunwai have created a credibility gap that compounds with every monsoon.",vc:"pv-bjp"},
+  {name:"IVP",color:"var(--purple)",header:"bv",status:"TACTICAL OPPORTUNITY",statusColor:"var(--elec)",metrics:[
+    {l:"Councillors",v:"16",c:"pm-blue"},{l:"Founder",v:"Mukesh Goel (ex-AAP)",c:"pm-amber"},{l:"Formation Date",v:"Jan 2025",c:"pm-amber"},
+    {l:"Ward Coverage",v:"16 wards",c:"pm-amber"},{l:"National Alignment",v:"None yet",c:"pm-amber"},{l:"Longevity Outlook",v:"UNCERTAIN",c:"pm-red"}
+  ],verdict:"IVP is a product of AAP's ticket-distribution failures, not an ideology. Mukesh Goel's faction is politically homeless. NAGRIK should not formally ally but can informally absorb IVP booth-level infrastructure in specific wards by offering shared issue positions on MCD accountability. Tactical engagement only.",vc:"pv-ivp"},
+  {name:"INC",color:"var(--elec)",header:"bi",status:"LIMITED REVIVAL",statusColor:"var(--green)",metrics:[
+    {l:"2022 MCD Seats",v:"9",c:"pm-amber"},{l:"Dec 2025 Bypoll Win",v:"Sangam Vihar-A",c:"pm-green"},{l:"Organizational Depth",v:"LOW",c:"pm-red"},
+    {l:"Muslim Bloc Support",v:"PARTIAL",c:"pm-amber"},{l:"Youth Connect",v:"VERY LOW",c:"pm-red"},{l:"NAGRIK Overlap",v:"MEDIUM",c:"pm-amber"}
+  ],verdict:"INC's Sangam Vihar-A bypoll win is real but don't overread it. Congress organizational depth at ward level is very low. However, Congress voters in specific wards — particularly INC-runner-up wards — are available to NAGRIK if the right civic candidate is fielded. These 'INC second choice' voters are a target bloc.",vc:"pv-inc"}
+];
+
+function renderParties(){
+  document.getElementById('party-wrap').innerHTML=PARTIES.map(p=>`<div class="party-card">
+    <div class="party-header" style="border-bottom:3px solid ${p.color}">
+      <div class="party-name" style="color:${p.color}">${p.name}</div>
+      <div class="party-status" style="color:${p.statusColor}">${p.status}</div>
+    </div>
+    <div class="party-body">
+      ${p.metrics.map(m=>`<div class="party-metric"><span style="color:var(--g3)">${m.l}</span><span class="party-metric-val ${m.c}">${m.v}</span></div>`).join('')}
+      <div class="party-verdict ${p.vc}" style="margin-top:12px;padding:10px 14px;border-radius:6px;font-size:11px;line-height:1.6">${p.verdict}</div>
+    </div>
+  </div>`).join('');
+}
+
+// GRIEVANCES
+const GRIEVANCES=[
+  {icon:"🗻",title:"Garbage Mountains",v:"88%",color:"gcr",body:"88% of Delhi's 11,108 tonnes/day waste untreated as of 2025. Ghazipur, Bhalswa, and Okhla landfills still growing despite AAP's Jan 2024 deadline. Sirsa quote: 'Can't fix 10 years in 8 months' — a campaign asset."},
+  {icon:"🌊",title:"445 Waterlogging Hotspots",v:"445",color:"gcb",body:"Up from previous years. Perennial: Minto Bridge, Pandav Nagar Underpass, Zakhira, Pul Prahladpur, Mayur Vihar Ph-II. MCD-311 complaint response average: 18 days. Published June every year = media cycle NAGRIK can own."},
+  {icon:"🌫️",title:"Pollution Failure",v:"FAIL",color:"gca",body:"IIT Kanpur cloud-seeding pilot failed Nov 2025. AQI hazardous through winter. Second BJP pollution winter Oct 2026 lands precisely during MCD election notification window — highest-volatility issue NAGRIK can own."},
+  {icon:"📱",title:"311 App Theatre",v:"2.1★",color:"gcg",body:"MCD-311 app rated 2.1/5 on Apple Store. Complaints close without resolution. Praja 2023: garbage complaints rose 285% (2016–22) with no improvement in Action Taken Reports. 'Complaint Received' ≠ problem solved."},
+  {icon:"💰",title:"Councillor Corruption",v:"67%",color:"gcs",body:"ADR 2022: 67% of winners are crorepatis, 17% have criminal cases (up from 10% in 2017), re-elected councillors showed 38% average asset growth in 5 years. Defection bazaar (IVP, RS merger) = ticket-mafia anger."},
+  {icon:"🔄",title:"Defection Bazaar",v:"35",color:"gcp",body:"35 AAP councillors lost since 2022. Sandeep Bhardwaj's suicide (denied AAP ticket 2022). ₹5 crore alleged inducements per councillor to defect. 'Both parties are the same' sentiment at all-time high."}
+];
+
+function renderGrievances(){
+  document.getElementById('griev-wrap').innerHTML=GRIEVANCES.map(g=>`<div class="gc ${g.color}">
+    <span class="gci">${g.icon}</span>
+    <div class="gct">${g.title}</div>
+    <div class="gcv">${g.v}</div>
+    <div class="gcb2">${g.body}</div>
+  </div>`).join('');
+}
+
+// DEMOGRAPHICS
+const DEMOS=[
+  {label:"AGE DISTRIBUTION — DELHI MCD VOTERS",bars:[{l:"18–25 yrs",pct:18,c:"pfb"},{l:"26–35 yrs",pct:24,c:"pfs"},{l:"36–45 yrs",pct:22,c:"pfa"},{l:"46–55 yrs",pct:19,c:"pfg"},{l:"56+ yrs",pct:17,c:"pfr"}]},
+  {label:"EDUCATION LEVEL — TARGET WARDS",bars:[{l:"Graduate+",pct:38,c:"pfb"},{l:"12th pass",pct:29,c:"pfs"},{l:"8th–11th",pct:22,c:"pfa"},{l:"Below 8th",pct:11,c:"pfr"}]},
+  {label:"NAGRIK VOTER BASE PROFILE",bars:[{l:"DDA Flat residents",pct:31,c:"pfb"},{l:"Unauthorized colony",pct:26,c:"pfs"},{l:"Govt employees",pct:18,c:"pfa"},{l:"Students/Youth",pct:15,c:"pfg"},{l:"Other",pct:10,c:"pfp"}]},
+  {label:"WARD-TYPE POLITICAL LOYALTY",bars:[{l:"Swing (NAGRIK target)",pct:45,c:"pfs"},{l:"AAP-locked",pct:28,c:"pfa"},{l:"BJP-locked",pct:22,c:"pfb"},{l:"INC/IND",pct:5,c:"pfg"}]},
+  {label:"VOTER MOTIVATION (TOP ISSUES)",bars:[{l:"Waterlogging/Roads",pct:34,c:"pfb"},{l:"Garbage/Sanitation",pct:28,c:"pfr"},{l:"Pollution/Air",pct:18,c:"pfg"},{l:"Councillor absenteeism",pct:12,c:"pfs"},{l:"Other",pct:8,c:"pfa"}]},
+  {label:"WOMEN VOTER ENGAGEMENT",bars:[{l:"Voted in 2022",pct:47,c:"pfp"},{l:"Unregistered estimate",pct:12,c:"pfr"},{l:"NAGRIK potential",pct:41,c:"pfg"}]}
+];
+
+function renderDemos(){
+  document.getElementById('demo-wrap').innerHTML=DEMOS.map(d=>`<div class="demo-card">
+    <div class="demo-label">${d.label}</div>
+    ${d.bars.map(b=>`<div class="demo-bar-row">
+      <span class="demo-bar-label">${b.l}</span>
+      <div class="demo-bar"><div class="demo-bar-fill ${b.c}" style="width:${b.pct}%"></div></div>
+      <span class="demo-pct">${b.pct}%</span>
+    </div>`).join('')}
+  </div>`).join('');
+}
+
+// SOCIAL PULSE
+const SOCIAL=[
+  {plat:"Twitter/X | Nov 2025",text:"Yamuna 'plastic river' meme during PM Modi's Chhath — photos of plastic sheets covering dry riverbed. 2.8 lakh impressions in 48hrs. Top comment: 'Both AAP and BJP have failed the same Yamuna.' Completely bipartisan rage.",sent:"angry",sc:"sa"},
+  {plat:"Reddit r/delhi | Dec 2025",text:"MCD-311 thread: 'App is a joke. Filed 3 complaints about open drain in Pandav Nagar. All marked resolved in 2 days. Drain still open.' 847 upvotes. Top comment: 'What we need is ward-level accountability dashboards.'",sent:"cynical",sc:"sc"},
+  {plat:"Apple App Store | MCD-311 | Jan 2026",text:"Avg 2.1/5. Top review: 'Downloaded to report broken road in Rohini Sector 11. Complaint closed in 24hrs, road untouched 8 months later. They just click close to meet targets. Absolute fraud.' — 312 found helpful.",sent:"angry",sc:"sa"},
+  {plat:"WhatsApp RWA Groups | South Delhi | Mar 2026",text:"'Our councillor hasn't attended a single RWA meeting in 18 months. Where is the ward fund? Show us the accounts. We need public disclosure of every rupee spent in our ward.' Forwarded 450+ times.",sent:"hopeful",sc:"sh2"},
+  {plat:"LinkedIn | Delhi Professionals | Apr 2026",text:"'The AAP-BJP defection circus proves what we suspected: these politicians are contractors, not representatives. MCD 2027 needs candidates who are RESIDENTS, not operators.' 1.2K reactions, 180 comments.",sent:"hopeful",sc:"sh2"},
+  {plat:"Hindustan Times Comments | Nov 2025",text:"'₹4 crore spent on cloud-seeding that failed while 445 waterlogging spots remain unfixed. If they can spend on experiments, why can't they fix drains that work? Governance by optics.' Top comment, 2,400 likes.",sent:"cynical",sc:"sc"}
+];
+
+function renderSocial(){
+  document.getElementById('social-wrap').innerHTML=SOCIAL.map(s=>`<div class="ins-card">
+    <div class="ins-plat">${s.plat}</div>
+    <div class="ins-text">${s.text}</div>
+    <span class="ins-sent ${s.sc}">${s.sent.toUpperCase()}</span>
+  </div>`).join('');
+}
+
+// RESERVATION DATA
+const RES_WARDS=[
+  {w:"Chitaranjan Park",no:171,r22:"General-Women",r27:"General",change:true,action:"Recruit male civic leader (RWA president, resident activist)"},
+  {w:"Nand Nagri",no:220,r22:"General",r27:"Women",change:true,action:"Recruit woman ward resident — Purvanchali woman leader preferred"},
+  {w:"Burari",no:6,r22:"General",r27:"Women",change:true,action:"Identify woman from Purvanchali community with 5+ yr ward residency"},
+  {w:"Molarband",no:181,r22:"SC-Women",r27:"SC",change:true,action:"Recruit male Dalit leader with ward roots"},
+  {w:"Alipur",no:4,r22:"SC",r27:"SC-Women",change:true,action:"Identify Dalit woman leader — start NOW (18-month lead time)"},
+  {w:"Shakur Pur",no:62,r22:"SC-Women",r27:"SC",change:true,action:"Recruit male SC candidate with RWA/community credibility"},
+  {w:"Daryaganj",no:142,r22:"General",r27:"Women",change:true,action:"Old Delhi woman leader — artisan/professional community"},
+  {w:"East Patel Nagar",no:86,r22:"General",r27:"Women",change:true,action:"Mid-income salaried woman; RWA-active; Patel Nagar resident"},
+  {w:"Madanpur Khadar East",no:185,r22:"SC",r27:"SC-Women",change:true,action:"Dalit woman from ward — prioritize booth-level trust figure"},
+  {w:"Rohini-B",no:22,r22:"General-Women",r27:"General",change:true,action:"Recruit male RWA leader from Rohini sector — Sarvodya network"},
+  {w:"Adarsh Nagar",no:15,r22:"General",r27:"Women",change:true,action:"URGENT: Recruit woman candidate NOW — IVP's Mukesh Goel ineligible"},
+  {w:"Mahipalpur",no:133,r22:"General",r27:"Women",change:true,action:"Airport-belt woman candidate; existing BJP woman ineligible"},
+  {w:"Mukherjee Nagar",no:13,r22:"General",r27:"Women",change:true,action:"Female UPSC aspirant or student-facing woman leader — youth credibility"},
+  {w:"Sangam Vihar-A",no:163,r22:"General",r27:"Women",change:true,action:"Unauthorized colony woman leader; INC sympathizer demographic"},
+  {w:"Hauz Khas",no:148,r22:"General-Women",r27:"General",change:true,action:"Male civic leader — RWA president, environmental activist"},
+  {w:"Andrews Ganj",no:145,r22:"General",r27:"Women",change:true,action:"Govt employee woman; clean-image; 33% turnout = mobilization wins"},
+  {w:"Keshopur",no:103,r22:"General",r27:"Women",change:true,action:"Industrial zone woman activist; BJP incumbent ineligible"},
+  {w:"Pandav Nagar",no:200,r22:"General-Women",r27:"General",change:true,action:"Male DDA flat resident; anti-waterlogging activist identity"},
+  {w:"Patparganj",no:197,r22:"General",r27:"Women",change:true,action:"Sisodia-belt woman leader; intellectual professional preferred"},
+  {w:"Nehru Vihar",no:244,r22:"General",r27:"Women",change:true,action:"Purvanchali woman; Mahila Samriddhi anger = strong NAGRIK pitch"}
+];
+
+function renderResTable(){
+  document.getElementById('res-tbody').innerHTML=RES_WARDS.map(r=>`<tr>
+    <td><div class="wn">${r.w}</div></td>
+    <td style="font-family:var(--fm);font-size:10px;color:var(--g5)">#${r.no}</td>
+    <td>${rb2(r.r22)}</td>
+    <td>${rb2(r.r27)}</td>
+    <td>${r.change?'<span class="change-badge">↻ CHANGED</span>':'<span style="font-size:10px;color:var(--g5)">—</span>'}</td>
+    <td style="font-size:11px;color:var(--g3)">${r.action}</td>
+  </tr>`).join('');
+  const opening=['Malviya Nagar','Vasant Vihar','Greater Kailash','CR Park','Dwarka-B','Rohini-D','Rohini-F','Shalimar Bagh-B','Rajinder Nagar','East Patel Nagar','Vasant Kunj','Munirka','RK Puram','Ashok Vihar','Green Park'];
+  const closing=['Hauz Khas','Mukherjee Nagar','Rohini-C','Rohini-E','Pitam Pura-C','Mayur Vihar Ph-II','Pandav Nagar','Preet Vihar','Patparganj','Sangam Vihar-A','Mahipalpur','Adarsh Nagar','Keshopur','Nehru Vihar','Model Town'];
+  document.getElementById('op-wards').innerHTML=opening.map(w=>`<span style="display:inline-block;padding:3px 10px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:3px;font-size:10px;color:var(--green);font-family:var(--fm)">${w}</span>`).join('');
+  document.getElementById('cl-wards').innerHTML=closing.map(w=>`<span style="display:inline-block;padding:3px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2);border-radius:3px;font-size:10px;color:#C084FC;font-family:var(--fm)">${w}</span>`).join('');
+}
+
+// CANDIDATE CRITERIA
+const CRITS=[
+  {icon:"🏠",title:"RESIDENCY — NON-NEGOTIABLE",body:"Must have lived in the ward for 5+ years. Know every street by name. Have helped resolve at least one civic complaint personally. Cannot be parachuted in.",checks:["5+ years in ward","Knows booth geography","Personally engaged in civic issue","Recognized by RWA / mohalla sabha"],nos:["External candidate","Relative of party leader","Candidate shortlisted before movement built"]},
+  {icon:"🤝",title:"CIVIC CREDIBILITY — PRE-BUILT",body:"Must have pre-existing civic role: RWA member, parent committee, school management committee, stray-dog management volunteer, or ward-level complaint champion before candidacy.",checks:["RWA active member","Documented complaint history on MCD-311","Attended at least 2 Ward Summits","Social media presence on local issues"],nos:["First-time civic engagement","Professional politician without ward roots","Candidate with no digital footprint"]},
+  {icon:"📊",title:"WARD INTELLIGENCE — TEST-ABLE",body:"Candidate should be able to answer: What are the top 5 civic complaints in your ward? Who are the 3 active RWA presidents? What was the 2022 winning margin? Where are the 3 waterlogging hotspots?",checks:["Can name 5 ward-level civic complaints","Knows 2022 election results by booth","Has contact with 3+ RWA presidents","Aware of reservation category for 2027"],nos:["Cannot answer basic ward data","Has no connections in ward civic ecosystem"]},
+  {icon:"🔍",title:"CLEAN RECORD — VERIFIED",body:"Background verification mandatory. No criminal cases, no financial irregularities, no association with defection politics. ADR profile check required before shortlisting.",checks:["Clean criminal record","No association with AAP/BJP ticket machinery","No property dispute in ward","Transparent source of livelihood"],nos:["Criminal cases even minor","Associated with IVP ticket operations","Previous party functionary (all parties)"]},
+  {icon:"👩",title:"WOMEN CANDIDATES — PRIORITY PIPELINE",body:"~50% of target wards will be Women-reserved in 2027. Build female candidate pipeline from Aug 2026. Ward Summits should specifically identify women civic leaders.",checks:["5+ yr ward residency","Active in women's self-help group or mohalla committee","Can speak at public forum","Has WhatsApp group leadership in ward"],nos:["Candidate identified in last 2 months","Family proxy for male political leader","No independent civic identity"]},
+  {icon:"⚡",title:"TECH FLUENCY — MINIMUM STANDARD",body:"NAGRIK's platform is tech-enabled (Seva Setu, JanAvatar). Candidates must be able to use basic civic-tech tools: Seva Setu app, ward grievance dashboard, and WhatsApp broadcast lists.",checks:["Smartphone user","Can use Seva Setu app","Active on WhatsApp (500+ contacts in ward)","Comfortable with video messages"],nos:["No smartphone usage","Entirely media-shy"]}
+];
+
+function renderCrits(){
+  document.getElementById('crit-wrap').innerHTML=CRITS.map(c=>`<div class="crit-card">
+    <div class="crit-title"><span class="crit-icon">${c.icon}</span>${c.title}</div>
+    <div class="crit-body">${c.body}</div>
+    <div class="crit-check">
+      ${c.checks.map(ch=>`<div class="crit-check-item">${ch}</div>`).join('')}
+      ${c.nos.map(n=>`<div class="crit-check-item no">${n}</div>`).join('')}
+    </div>
+  </div>`).join('');
+  // SCORECARD
+  const scores=[
+    {cat:"Ward Residency",max:25,desc:"1 yr = 5pts, 3 yr = 12pts, 5 yr = 20pts, 10+ yr = 25pts"},
+    {cat:"Civic Activity",max:25,desc:"RWA = 10pts, Complaint champion = 8pts, Mohalla org = 7pts"},
+    {cat:"Ward Intelligence",max:20,desc:"Answers 4/4 test questions = 20pts, 3/4 = 12pts, 2/4 = 5pts"},
+    {cat:"Clean Record",max:15,desc:"No cases, no party links = 15pts; any issue = disqualify"},
+    {cat:"Tech Fluency",max:10,desc:"Seva Setu + WhatsApp active = 10pts, partial = 5pts"},
+    {cat:"Network Depth",max:5,desc:"500+ ward contacts = 5pts, 200+ = 3pts, under 200 = 0"}
+  ];
+  document.getElementById('scorecard-wrap').innerHTML=scores.map(s=>`<div class="crit-card">
+    <div style="font-family:var(--fc);font-size:13px;font-weight:700;color:var(--w);margin-bottom:4px">${s.cat}</div>
+    <div style="font-family:var(--fd);font-size:28px;color:var(--saffron);line-height:1;margin:4px 0">/${s.max} pts</div>
+    <div style="font-size:11px;color:var(--g3);line-height:1.5">${s.desc}</div>
+  </div>`).join('')+'<div class="crit-card" style="border-color:var(--saffron-d)"><div style="font-family:var(--fc);font-size:13px;font-weight:700;color:var(--saffron);margin-bottom:4px">TOTAL SCORE</div><div style="font-family:var(--fd);font-size:28px;color:var(--saffron);line-height:1;margin:4px 0">/100 pts</div><div style="font-size:11px;color:var(--g3);line-height:1.5">75+ = Strong candidate. 60–74 = Develop further. Below 60 = Do not field.</div></div>';
+}
+
+// ALLIANCE MAP
+const ALLIANCES=[
+  {org:"URJA (United RWA of Delhi)", type:"RWA", tc:"act-rwa", wards:"All 9 South Delhi cluster wards", strength:"2,500+ member RWAs", seats:"6", body:"URJA federates RWA presidents across South Delhi. Their demand — ward accountability dashboards, councillor attendance scorecards — is identical to NAGRIK's civic platform. Natural pre-election partnership: NAGRIK provides tools, URJA provides network."},
+  {org:"Mayur Vihar RWA Federation", type:"RWA", tc:"act-rwa", wards:"Wards 191, 197, 199, 200, 205", strength:"Kailash Katyal, M.K. Kak leadership", seats:"3-4", body:"Politically unattached post-Sisodia. Waterlogging at Pandav Nagar Underpass and Mayur Vihar Ph-II is their primary demand. NAGRIK's Monsoon Audit program (Jul–Sep 2026) should be launched here first."},
+  {org:"Dwarka RWA Coordination Committee", type:"RWA", tc:"act-rwa", wards:"Wards 120, 121, 122, 130, 133", strength:"Seema Kapoor, Dr. Nitin Kohli", seats:"3", body:"Already demanding citizen oversight committees for ward funds. NAGRIK's 'NITI Score' framework for councillor accountability is a ready-made partnership tool. Connect by Nov 2026."},
+  {org:"Warrior Moms (Pollution Campaign)", type:"Civic", tc:"act-civic", wards:"All urban wards (especially South & West)", strength:"National media presence, IIT-backed data", seats:"—", body:"Anti-pollution movement (Rajpal Saini, Bhavreen Kandhari) with national media platform. NAGRIK's Clean Air Score program should formally endorse Warrior Moms' data methodology. Cross-amplification on Oct–Nov 2026 pollution season."},
+  {org:"Praja Foundation (Data Partner)", type:"Civic", tc:"act-civic", wards:"All 250 wards (data coverage)", strength:"Councillor report cards, civic data", seats:"—", body:"Praja's councillor scorecards and civic complaint data are NAGRIK's primary transparency ammunition. Formal data partnership: NAGRIK uses Praja data publicly; Praja's credibility legitimizes NAGRIK's accountability demands."},
+  {org:"AIFB (CPI-M) — Chandni Mahal Precedent", type:"Party", tc:"act-party", wards:"Chandni Mahal (214), Old Delhi wards", strength:"Mohd Imran model (Dec 2025 bypoll win)", seats:"1-2", body:"AIFB won Chandni Mahal in Dec 2025 by backing ex-AAP Shoaib Iqbal's civic credibility. This is proof-of-concept for civic + political combination. Informal understanding possible: NAGRIK doesn't contest 2-3 Old Delhi Muslim-majority wards; AIFB doesn't contest NAGRIK's South Delhi cluster."},
+  {org:"Smart MCD (Platform Tool)", type:"Civic", tc:"act-civic", wards:"All 50 NAGRIK target wards", strength:"Ward Summit franchise, NITI Score™", seats:"All", body:"Smart MCD's Delhi Ward Summits are NAGRIK's primary ground-building tool from Jun–Oct 2026. Each Ward Summit builds name recognition, civic credibility, and candidate identification simultaneously."},
+  {org:"PMJC (Media Legitimacy)", type:"Media", tc:"act-media", wards:"National coverage layer", strength:"Media credibility, policy reports", seats:"—", body:"PMJC's media credibility and Vertical India / urban policy track record provides legitimacy for NAGRIK's civic claims. Formal attribution: NAGRIK's ward data reports carried as 'PMJC Centre for Urban Policy & Intelligence' research."}
+];
+
+function renderAlliances(){
+  document.getElementById('alliance-wrap').innerHTML=ALLIANCES.map(a=>`<div class="alliance-card">
+    <div class="ac-header">
+      <div class="ac-org">${a.org}</div>
+      <span class="ac-type ${a.tc}">${a.type}</span>
+    </div>
+    <div class="ac-body">${a.body}</div>
+    <div class="ac-wards">${a.wards.split(',').map(w=>`<span class="ac-ward-tag">${w.trim()}</span>`).join('')}</div>
+    <div class="ac-strength">
+      <div class="ac-metric"><span class="ac-mval" style="color:var(--elec);">${a.strength.split(',')[0]}</span><div class="ac-mlab">KEY ASSET</div></div>
+      <div class="ac-metric"><span class="ac-mval" style="color:var(--saffron);">${a.seats}</span><div class="ac-mlab">SEAT IMPACT</div></div>
+    </div>
+  </div>`).join('');
+}
+
+// ALL 250 WARDS
+const AW=[
+  {no:1,n:"Alipur",z:"North",p:"BJP",m:91,t:"48%",r:"SC",pr:"TIER 1",nt:"NOTA>margin zone, Bhalswa landfill"},
+  {no:2,n:"Bankner",z:"North",p:"AAP",m:378,t:"44%",r:"General",pr:"TIER 2",nt:"Outer Delhi, civic anger"},
+  {no:3,n:"Bawana",z:"North",p:"BJP",m:1420,t:"52%",r:"SC",pr:"AVOID",nt:"Rural Jat belt, clan loyalty locked"},
+  {no:4,n:"Bharat Vihar",z:"NW",p:"BJP",m:890,t:"46%",r:"General",pr:"MONITOR",nt:"West Delhi middle class"},
+  {no:5,n:"Bhorgarh",z:"North",p:"AAP",m:623,t:"50%",r:"SC-Women",pr:"MONITOR",nt:"Outer North Delhi"},
+  {no:6,n:"Burari",z:"North",p:"BJP",m:173,t:"47%",r:"General",pr:"TIER 1",nt:"NOTA 386 > margin 173 — NAGRIK entry"},
+  {no:7,n:"Ghitorni",z:"SW",p:"AAP",m:1150,t:"43%",r:"General-Women",pr:"MONITOR",nt:"SW Delhi professional"},
+  {no:8,n:"Holambi Kalan",z:"North",p:"BJP",m:1230,t:"53%",r:"SC",pr:"AVOID",nt:"Rural SC, clan loyalty high"},
+  {no:9,n:"Jahangirpuri-A",z:"NW",p:"AAP",m:2100,t:"55%",r:"SC",pr:"AVOID",nt:"JJ cluster, patron-client"},
+  {no:10,n:"Jahangirpuri-B",z:"NW",p:"AAP",m:1850,t:"54%",r:"SC-Women",pr:"AVOID",nt:"JJ cluster"},
+  {no:11,n:"Burari-B",z:"North",p:"BJP",m:542,t:"46%",r:"General",pr:"TIER 2",nt:"Purvanchali belt"},
+  {no:12,n:"Civil Lines",z:"North",p:"BJP",m:1320,t:"39%",r:"General-Women",pr:"MONITOR",nt:"Government colony"},
+  {no:13,n:"Mukherjee Nagar",z:"North",p:"BJP",m:577,t:"38%",r:"General",pr:"TIER 1",nt:"UPSC youth hub — highest youth density"},
+  {no:14,n:"Sadar Bazar",z:"Central",p:"AAP",m:1450,t:"42%",r:"General",pr:"MONITOR",nt:"Old Delhi trader zone"},
+  {no:15,n:"Adarsh Nagar",z:"North",p:"IVP",m:187,t:"44%",r:"General",pr:"TIER 1",nt:"IVP president Mukesh Goel's ward"},
+  {no:16,n:"Badli",z:"NW",p:"AAP",m:1680,t:"50%",r:"SC",pr:"AVOID",nt:"AAP stronghold, SC community"},
+  {no:17,n:"Rohini-A",z:"NW",p:"BJP",m:890,t:"48%",r:"General-Women",pr:"MONITOR",nt:"Rohini sectoral"},
+  {no:18,n:"Saraswati Vihar",z:"NW",p:"BJP",m:1100,t:"45%",r:"General",pr:"MONITOR",nt:"Middle class NW"},
+  {no:19,n:"Shakti Nagar",z:"North",p:"AAP",m:950,t:"47%",r:"General",pr:"MONITOR",nt:"North Delhi mixed"},
+  {no:20,n:"Shalimar Bagh-A",z:"NW",p:"BJP",m:670,t:"45%",r:"General",pr:"MONITOR",nt:"Near CM Gupta territory"},
+  {no:21,n:"Shalimar Bagh-B",z:"NW",p:"BJP",m:720,t:"44%",r:"SC",pr:"MONITOR",nt:"SC zone near CM's Assembly"},
+  {no:22,n:"Rohini-B",z:"NW",p:"IVP",m:312,t:"46%",r:"General-Women",pr:"TIER 1",nt:"IVP defector, opens General 2027"},
+  {no:23,n:"Pitam Pura-A",z:"NW",p:"BJP",m:1050,t:"45%",r:"SC",pr:"MONITOR",nt:"Rohini cluster"},
+  {no:24,n:"Pitam Pura-B",z:"NW",p:"BJP",m:830,t:"46%",r:"General",pr:"MONITOR",nt:"Rohini cluster"},
+  {no:25,n:"Kohat Enclave",z:"NW",p:"BJP",m:1140,t:"44%",r:"General-Women",pr:"MONITOR",nt:"NW Delhi professional"},
+  {no:26,n:"Mongolpuri",z:"NW",p:"AAP",m:2300,t:"55%",r:"SC",pr:"AVOID",nt:"JJ cluster, deep AAP"},
+  {no:27,n:"Sultanpuri-A",z:"NW",p:"AAP",m:2100,t:"54%",r:"SC-Women",pr:"AVOID",nt:"JJ cluster"},
+  {no:28,n:"Sultanpuri-B",z:"NW",p:"AAP",m:1900,t:"53%",r:"SC",pr:"AVOID",nt:"JJ cluster"},
+  {no:29,n:"Mangolpuri-A",z:"NW",p:"AAP",m:2400,t:"56%",r:"SC",pr:"AVOID",nt:"Deep AAP base"},
+  {no:30,n:"Mangolpuri-B",z:"NW",p:"BJP",m:980,t:"52%",r:"General",pr:"MONITOR",nt:"NW Delhi shifting"},
+  {no:31,n:"Sawda Ghevra",z:"NW",p:"AAP",m:1350,t:"52%",r:"SC",pr:"AVOID",nt:"Resettlement colony"},
+  {no:32,n:"Rohini-C",z:"NW",p:"BJP",m:760,t:"45%",r:"General",pr:"MONITOR",nt:"Rohini sector"},
+  {no:33,n:"Rohini-D",z:"NW",p:"BJP",m:810,t:"46%",r:"SC-Women",pr:"MONITOR",nt:"Rohini sector"},
+  {no:34,n:"Rohini-E",z:"NW",p:"BJP",m:690,t:"44%",r:"General",pr:"MONITOR",nt:"Rohini sector"},
+  {no:35,n:"Rohini-F",z:"NW",p:"BJP",m:870,t:"45%",r:"SC",pr:"MONITOR",nt:"Rohini sector"},
+  {no:36,n:"Begumpur",z:"NW",p:"AAP",m:1120,t:"49%",r:"SC",pr:"MONITOR",nt:"NW fringe"},
+  {no:37,n:"Kirari",z:"NW",p:"AAP",m:1680,t:"53%",r:"SC",pr:"AVOID",nt:"Deep AAP SC stronghold"},
+  {no:38,n:"Nilothi",z:"NW",p:"AAP",m:1350,t:"50%",r:"SC-Women",pr:"MONITOR",nt:"NW Delhi fringe"},
+  {no:39,n:"Nangloi-A",z:"West",p:"AAP",m:1420,t:"51%",r:"SC",pr:"MONITOR",nt:"West Delhi SC"},
+  {no:40,n:"Nangloi-B",z:"West",p:"AAP",m:1180,t:"50%",r:"General",pr:"MONITOR",nt:"West Delhi"},
+  {no:41,n:"Matiala",z:"West",p:"BJP",m:790,t:"48%",r:"General",pr:"MONITOR",nt:"West Delhi swing"},
+  {no:42,n:"Uttam Nagar-A",z:"West",p:"AAP",m:1050,t:"50%",r:"SC-Women",pr:"MONITOR",nt:"West Delhi SC"},
+  {no:43,n:"Uttam Nagar-B",z:"West",p:"BJP",m:620,t:"48%",r:"General",pr:"MONITOR",nt:"West Delhi"},
+  {no:44,n:"Dwarka-A",z:"SW",p:"BJP",m:960,t:"44%",r:"General-Women",pr:"TIER 2",nt:"DDA sectorized flats, RWA active"},
+  {no:45,n:"Dwarka-B",z:"SW",p:"BJP",m:1100,t:"45%",r:"General",pr:"TIER 2",nt:"RWA very active (Seema Kapoor)"},
+  {no:46,n:"Dwarka-C",z:"SW",p:"AAP",m:870,t:"43%",r:"SC-Women",pr:"TIER 2",nt:"DDA flat civic anger"},
+  {no:47,n:"Nihal Vihar",z:"West",p:"INC",m:566,t:"47%",r:"General-Women",pr:"TIER 2",nt:"INC hold, 3-way opens"},
+  {no:48,n:"Guru Harkishan Nagar",z:"NW",p:"BJP",m:375,t:"46%",r:"SC",pr:"TIER 2",nt:"SC ward flipping 2027"},
+  {no:49,n:"Peeragarhi",z:"West",p:"BJP",m:1250,t:"49%",r:"General",pr:"MONITOR",nt:"West Delhi fringe"},
+  {no:50,n:"Mundka",z:"West",p:"IND",m:1050,t:"51%",r:"General",pr:"MONITOR",nt:"Independent won — open ward"},
+  {no:51,n:"Pitam Pura-C",z:"NW",p:"BJP",m:680,t:"45%",r:"SC",pr:"TIER 2",nt:"Rohini cluster"},
+  {no:52,n:"Pitam Pura-D",z:"NW",p:"BJP",m:740,t:"44%",r:"General-Women",pr:"TIER 2",nt:"Rohini cluster"},
+  {no:53,n:"Rohini-G",z:"NW",p:"BJP",m:850,t:"45%",r:"SC",pr:"TIER 2",nt:"Rohini cluster"},
+  {no:54,n:"Rohini-H",z:"NW",p:"BJP",m:790,t:"44%",r:"General",pr:"TIER 2",nt:"Rohini cluster"},
+  {no:55,n:"Shalimar Bagh-C",z:"NW",p:"BJP",m:920,t:"45%",r:"SC-Women",pr:"MONITOR",nt:"Near CM area"},
+  {no:56,n:"Shalimar Bagh-D",z:"NW",p:"BJP",m:830,t:"46%",r:"General",pr:"MONITOR",nt:"Near CM area"},
+  {no:57,n:"Saraswati Vihar-B",z:"NW",p:"BJP",m:770,t:"44%",r:"SC",pr:"MONITOR",nt:"NW Delhi middle class"},
+  {no:58,n:"Rohini-I",z:"NW",p:"BJP",m:680,t:"44%",r:"General-Women",pr:"TIER 2",nt:"Rohini cluster"},
+  {no:59,n:"Sultanpuri-C",z:"NW",p:"BJP",m:1120,t:"52%",r:"SC",pr:"AVOID",nt:"Colony cluster"},
+  {no:60,n:"Nangloi-C",z:"West",p:"AAP",m:980,t:"49%",r:"SC-Women",pr:"MONITOR",nt:"West Delhi"},
+  {no:61,n:"Tri Nagar",z:"NW",p:"BJP",m:670,t:"45%",r:"General",pr:"MONITOR",nt:"NW middle class"},
+  {no:62,n:"Shakur Pur",z:"NW",p:"BJP",m:104,t:"44%",r:"SC-Women",pr:"TIER 1",nt:"SC seat opens, both parties weak"},
+  {no:63,n:"Punjabi Bagh",z:"West",p:"BJP",m:1320,t:"44%",r:"General",pr:"MONITOR",nt:"Middle class BJP"},
+  {no:64,n:"Rajouri Garden",z:"West",p:"BJP",m:1580,t:"44%",r:"General-Women",pr:"AVOID",nt:"Trader BJP heartland"},
+  {no:65,n:"Ashok Vihar",z:"NW",p:"BJP",m:156,t:"45%",r:"General-Women",pr:"TIER 2",nt:"Opens General, RWA active"},
+  {no:66,n:"Wazirpur",z:"NW",p:"AAP",m:1100,t:"48%",r:"SC",pr:"MONITOR",nt:"Industrial NW"},
+  {no:67,n:"Sangam Park",z:"NW",p:"BJP",m:230,t:"45%",r:"SC-Women",pr:"TIER 2",nt:"30% winner share, 4-way contest"},
+  {no:68,n:"Model Town",z:"North",p:"BJP",m:1175,t:"44%",r:"General",pr:"TIER 3",nt:"Women reserved 2027"},
+  {no:69,n:"Adarsh Nagar-B",z:"North",p:"BJP",m:890,t:"45%",r:"General-Women",pr:"MONITOR",nt:"North Delhi"},
+  {no:70,n:"Rithala",z:"NW",p:"AAP",m:1250,t:"49%",r:"SC",pr:"MONITOR",nt:"AAP SC base"},
+  {no:71,n:"Ranhola",z:"West",p:"BJP",m:1020,t:"50%",r:"SC-Women",pr:"MONITOR",nt:"West Delhi SC"},
+  {no:72,n:"Binda Pur",z:"West",p:"BJP",m:1350,t:"50%",r:"SC",pr:"MONITOR",nt:"West Delhi"},
+  {no:73,n:"Vikaspuri",z:"West",p:"BJP",m:1200,t:"47%",r:"General",pr:"MONITOR",nt:"West Delhi professional"},
+  {no:74,n:"Janakpuri-A",z:"West",p:"BJP",m:1450,t:"46%",r:"General-Women",pr:"AVOID",nt:"Trader BJP heartland"},
+  {no:75,n:"Janakpuri-B",z:"West",p:"BJP",m:1380,t:"46%",r:"General",pr:"AVOID",nt:"Trader BJP heartland"},
+  {no:76,n:"Hari Nagar",z:"West",p:"BJP",m:980,t:"47%",r:"General",pr:"MONITOR",nt:"West Delhi"},
+  {no:77,n:"Tilak Nagar",z:"West",p:"BJP",m:1250,t:"47%",r:"General-Women",pr:"AVOID",nt:"Trader BJP"},
+  {no:78,n:"Subhash Nagar",z:"West",p:"BJP",m:1100,t:"47%",r:"SC",pr:"AVOID",nt:"BJP trader"},
+  {no:79,n:"Tagore Garden",z:"West",p:"BJP",m:1020,t:"46%",r:"General",pr:"MONITOR",nt:"West Delhi"},
+  {no:80,n:"Ramesh Nagar",z:"West",p:"BJP",m:890,t:"46%",r:"General-Women",pr:"MONITOR",nt:"West Delhi middle"},
+  {no:81,n:"Moti Nagar",z:"West",p:"BJP",m:1150,t:"46%",r:"SC",pr:"MONITOR",nt:"West Delhi"},
+  {no:82,n:"Madipur",z:"West",p:"AAP",m:625,t:"46%",r:"SC",pr:"TIER 2",nt:"INC runner-up, 3-way structure"},
+  {no:83,n:"Ranjit Nagar",z:"West",p:"BJP",m:1020,t:"45%",r:"General",pr:"MONITOR",nt:"West Delhi"},
+  {no:84,n:"Rajinder Nagar",z:"Central",p:"AAP",m:1387,t:"40%",r:"General",pr:"MONITOR",nt:"Educated central, low turnout"},
+  {no:85,n:"Inderpuri",z:"West",p:"BJP",m:780,t:"47%",r:"SC-Women",pr:"MONITOR",nt:"West Delhi"},
+  {no:86,n:"East Patel Nagar",z:"West",p:"AAP",m:269,t:"44%",r:"General",pr:"TIER 1",nt:"Shelly Oberoi tainted — ex-Mayor"},
+  {no:87,n:"Shadipur",z:"Central",p:"BJP",m:920,t:"46%",r:"SC",pr:"MONITOR",nt:"Central Delhi SC"},
+  {no:88,n:"Patel Nagar-A",z:"Central",p:"BJP",m:1050,t:"45%",r:"General-Women",pr:"MONITOR",nt:"Central Delhi"},
+  {no:89,n:"Patel Nagar-B",z:"Central",p:"BJP",m:980,t:"45%",r:"General",pr:"MONITOR",nt:"Central Delhi"},
+  {no:90,n:"Baljeet Nagar",z:"Central",p:"BJP",m:1120,t:"47%",r:"SC",pr:"MONITOR",nt:"Central SC"},
+  {no:91,n:"Delhi Cantonment",z:"SW",p:"BJP",m:1450,t:"46%",r:"General",pr:"AVOID",nt:"Military adjacent, BJP solid"},
+  {no:92,n:"Matiala-B",z:"West",p:"BJP",m:720,t:"48%",r:"General-Women",pr:"MONITOR",nt:"West Delhi"},
+  {no:93,n:"Madipur-B",z:"West",p:"AAP",m:625,t:"46%",r:"SC",pr:"TIER 2",nt:"3-way contest"},
+  {no:94,n:"Raghubir Nagar",z:"West",p:"BJP",m:146,t:"45%",r:"SC-Women",pr:"TIER 2",nt:"SC seat opens, both weak"},
+  {no:95,n:"Nangal Raya",z:"West",p:"BJP",m:1230,t:"49%",r:"SC",pr:"MONITOR",nt:"West Delhi"},
+  {no:96,n:"Dwarka-D",z:"SW",p:"BJP",m:850,t:"44%",r:"General",pr:"TIER 2",nt:"DDA sectorized"},
+  {no:97,n:"Sagarpur",z:"West",p:"BJP",m:780,t:"47%",r:"SC-Women",pr:"MONITOR",nt:"West Delhi SC"},
+  {no:98,n:"Vikas Puri-B",z:"West",p:"BJP",m:1120,t:"47%",r:"General",pr:"MONITOR",nt:"West Delhi professional"},
+  {no:99,n:"Hari Nagar-B",z:"West",p:"BJP",m:780,t:"46%",r:"SC",pr:"MONITOR",nt:"West Delhi"},
+  {no:100,n:"Tilak Nagar-B",z:"West",p:"BJP",m:1050,t:"47%",r:"General-Women",pr:"MONITOR",nt:"Trader BJP"},
+  {no:103,n:"Keshopur",z:"West",p:"BJP",m:176,t:"45%",r:"General",pr:"TIER 1",nt:"Near industrial zone"},
+  {no:111,n:"Baprola",z:"West",p:"AAP",m:927,t:"51%",r:"General",pr:"TIER 2",nt:"IND was runner-up"},
+  {no:112,n:"Najafgarh",z:"SW",p:"BJP",m:1580,t:"57%",r:"General",pr:"AVOID",nt:"Rural Jat, clan loyalty"},
+  {no:114,n:"Nawada",z:"West",p:"AAP",m:521,t:"49%",r:"General",pr:"TIER 2",nt:"Uttam Nagar belt"},
+  {no:115,n:"Chhawla",z:"SW",p:"BJP",m:1920,t:"65%",r:"SC",pr:"AVOID",nt:"Rural, highest turnout"},
+  {no:120,n:"Dwarka-H",z:"SW",p:"BJP",m:920,t:"44%",r:"General",pr:"TIER 2",nt:"DDA sector"},
+  {no:121,n:"Dwarka-I",z:"SW",p:"AAP",m:870,t:"44%",r:"SC-Women",pr:"TIER 2",nt:"DDA sector"},
+  {no:129,n:"Kapashera",z:"SW",p:"BJP",m:282,t:"42%",r:"General",pr:"TIER 2",nt:"Only 4,586 total votes — smallest ward"},
+  {no:133,n:"Mahipalpur",z:"SW",p:"BJP",m:271,t:"40%",r:"General",pr:"TIER 1",nt:"Lowest winner share in Delhi: 29.6%"},
+  {no:142,n:"Daryaganj",z:"Central",p:"AAP",m:244,t:"41%",r:"General",pr:"TIER 1",nt:"Smallest electorate in Delhi"},
+  {no:143,n:"Sidhartha Nagar",z:"Central",p:"BJP",m:511,t:"46%",r:"General",pr:"TIER 2",nt:"Old Delhi fringe"},
+  {no:144,n:"Lajpat Nagar",z:"South",p:"BJP",m:1142,t:"44%",r:"SC-Women",pr:"TIER 3",nt:"SC opens, Rakhi Birla profile"},
+  {no:145,n:"Andrews Ganj",z:"South",p:"BJP",m:820,t:"33%",r:"General",pr:"TIER 1",nt:"LOWEST TURNOUT in Delhi (33.8%)"},
+  {no:148,n:"Hauz Khas",z:"South",p:"AAP",m:1273,t:"38%",r:"General-Women",pr:"TIER 1",nt:"Low turnout, huge NAGRIK fit"},
+  {no:149,n:"Malviya Nagar",z:"South",p:"AAP",m:1270,t:"41%",r:"General-Women",pr:"TIER 3",nt:"Opens General, brand building"},
+  {no:150,n:"Green Park",z:"South",p:"AAP",m:1629,t:"39%",r:"General-Women",pr:"TIER 3",nt:"Opens General, south Delhi"},
+  {no:151,n:"Munirka",z:"South",p:"AAP",m:925,t:"40%",r:"General-Women",pr:"TIER 2",nt:"JNU-adjacent, opens General"},
+  {no:152,n:"RK Puram",z:"South",p:"BJP",m:820,t:"43%",r:"General",pr:"TIER 2",nt:"Defector ward, Women 2027"},
+  {no:153,n:"Vasant Vihar",z:"South",p:"IVP",m:680,t:"42%",r:"General-Women",pr:"TIER 2",nt:"IVP defector, opens General"},
+  {no:155,n:"Mehrauli",z:"SW",p:"AAP",m:1270,t:"44%",r:"General",pr:"TIER 3",nt:"Women-reserved 2027"},
+  {no:156,n:"Vasant Kunj",z:"SW",p:"BJP",m:754,t:"43%",r:"General-Women",pr:"TIER 2",nt:"Opens General, elite-migrant"},
+  {no:161,n:"Deoli",z:"South",p:"BJP",m:164,t:"47%",r:"General",pr:"TIER 2",nt:"Unauthorized colony cluster"},
+  {no:163,n:"Sangam Vihar-A",z:"South",p:"BJP",m:389,t:"48%",r:"General",pr:"TIER 1",nt:"INC won Dec 2025 bypoll"},
+  {no:171,n:"Chitaranjan Park",z:"South",p:"AAP",m:44,t:"42%",r:"General-Women",pr:"TIER 1",nt:"LOWEST MARGIN IN DELHI"},
+  {no:172,n:"Chirag Delhi",z:"South",p:"AAP",m:1052,t:"41%",r:"General",pr:"TIER 3",nt:"Women reserved 2027"},
+  {no:173,n:"Greater Kailash",z:"South",p:"BJP",m:null,t:"7%",r:"General",pr:"TIER 1",nt:"7.16% bypoll turnout — easiest win"},
+  {no:175,n:"Kalkaji",z:"South",p:"AAP",m:1389,t:"44%",r:"SC-Women",pr:"TIER 3",nt:"SC seat opens"},
+  {no:181,n:"Molarband",z:"SE",p:"IVP",m:127,t:"47%",r:"SC-Women",pr:"TIER 1",nt:"IVP defector, SC opens"},
+  {no:183,n:"Hari Nagar Extension",z:"SE",p:"IVP",m:465,t:"46%",r:"General",pr:"TIER 2",nt:"IVP defector, IND runner-up"},
+  {no:185,n:"Madanpur Khadar East",z:"SE",p:"BJP",m:311,t:"49%",r:"SC",pr:"TIER 1",nt:"Defected AAP→BJP, tainted"},
+  {no:191,n:"Mayur Vihar Ph-I",z:"East",p:"BJP",m:980,t:"45%",r:"General",pr:"TIER 2",nt:"Sisodia belt, DDA professional"},
+  {no:196,n:"Preet Vihar",z:"East",p:"BJP",m:950,t:"46%",r:"General-Women",pr:"TIER 2",nt:"Opens General, Sisodia overlay"},
+  {no:197,n:"Patparganj",z:"East",p:"BJP",m:403,t:"44%",r:"General",pr:"TIER 1",nt:"Sisodia AC flipped to BJP"},
+  {no:199,n:"Mandawali",z:"East",p:"BJP",m:186,t:"47%",r:"General",pr:"TIER 2",nt:"Double-swing zone"},
+  {no:200,n:"Pandav Nagar",z:"East",p:"BJP",m:240,t:"46%",r:"General-Women",pr:"TIER 1",nt:"Annual underpass flood disaster"},
+  {no:201,n:"Krishna Nagar",z:"East",p:"BJP",m:1580,t:"47%",r:"General",pr:"AVOID",nt:"BJP trader heartland"},
+  {no:202,n:"Vishwas Nagar",z:"East",p:"BJP",m:2040,t:"48%",r:"General-Women",pr:"TIER 3",nt:"Trader, Women opens"},
+  {no:205,n:"IP Extension",z:"East",p:"AAP",m:472,t:"43%",r:"SC",pr:"TIER 2",nt:"SC-Women 2027, DDA professional"},
+  {no:210,n:"Geeta Colony",z:"East",p:"AAP",m:603,t:"50%",r:"SC",pr:"TIER 3",nt:"INC runner-up, 3-way"},
+  {no:213,n:"Ballimaran",z:"Central",p:"AAP",m:2100,t:"56%",r:"General",pr:"AVOID",nt:"Muslim bloc, AAP stronghold"},
+  {no:214,n:"Matia Mahal",z:"Central",p:"AAP",m:2580,t:"58%",r:"General",pr:"AVOID",nt:"Muslim stronghold, 50.57% AAP"},
+  {no:219,n:"Dilshad Garden",z:"NE",p:"BJP",m:731,t:"48%",r:"General-Women",pr:"TIER 3",nt:"Opens General, East Delhi"},
+  {no:220,n:"Nand Nagri",z:"East",p:"AAP",m:54,t:"46%",r:"General",pr:"TIER 1",nt:"2nd lowest margin in Delhi"},
+  {no:223,n:"Rohtash Nagar",z:"East",p:"AAP",m:372,t:"49%",r:"General",pr:"TIER 2",nt:"East Delhi AAP fracturing"},
+  {no:226,n:"Yamuna Vihar-A",z:"NE",p:"BJP",m:2400,t:"60%",r:"General",pr:"AVOID",nt:"BJP 66%, Hindutva stronghold"},
+  {no:228,n:"Bhajanpura",z:"NE",p:"BJP",m:1980,t:"61%",r:"General",pr:"AVOID",nt:"Post-riots BJP"},
+  {no:229,n:"Ghonda",z:"NE",p:"BJP",m:1750,t:"60%",r:"SC",pr:"AVOID",nt:"Post-riots NE"},
+  {no:244,n:"Nehru Vihar",z:"NE",p:"BJP",m:356,t:"47%",r:"General",pr:"TIER 1",nt:"Purvanchali, Mahila anger"},
+  {no:250,n:"Seemapuri",z:"NE",p:"AAP",m:1780,t:"56%",r:"SC",pr:"AVOID",nt:"NE AAP stronghold"}
+];
+
+let filtAW=[...AW];
+function fw(){
+  const q=document.getElementById('ws').value.toLowerCase();
+  const p=document.getElementById('pf').value;
+  const z=document.getElementById('zf').value;
+  const pr=document.getElementById('prf').value;
+  filtAW=AW.filter(w=>{
+    const mq=!q||w.n.toLowerCase().includes(q)||w.p.toLowerCase().includes(q)||w.z.toLowerCase().includes(q)||w.nt.toLowerCase().includes(q)||String(w.no).includes(q);
+    return mq&&(!p||w.p===p)&&(!z||w.z===z)&&(!pr||w.pr===pr);
+  });
+  renderAW(filtAW);
+}
+function prColor(p){const m={'TIER 1':'var(--saffron)','TIER 2':'var(--elec)','TIER 3':'var(--green)','AVOID':'var(--red)','MONITOR':'var(--g5)'};return m[p]||'var(--g5)'}
+function prClass(p){const m={'TIER 1':'t1','TIER 2':'t2','TIER 3':'t3'};return m[p]||''}
+function renderAW(data){
+  document.getElementById('all-tb').innerHTML=data.map(w=>`<tr class="${prClass(w.pr)}">
+    <td style="font-family:var(--fm);font-size:10px;color:var(--g5)">${w.no}</td>
+    <td><div class="wn">${w.n}</div></td>
+    <td style="font-family:var(--fm);font-size:10px;color:var(--g5)">${w.z}</td>
+    <td>${pb(w.p)}</td>
+    <td>${mc2(w.m)}</td>
+    <td style="font-family:var(--fm);font-size:11px;color:var(--g3)">${w.t}</td>
+    <td>${rb2(w.r)}</td>
+    <td><span style="font-family:var(--fc);font-size:11px;font-weight:700;color:${prColor(w.pr)}">${w.pr}</span></td>
+    <td style="font-size:11px;color:var(--g3)">${w.nt}</td>
+  </tr>`).join('');
+  document.getElementById('rc2').textContent=`Showing ${data.length} wards`;
+}
+
+// ──────────── CHARTS ────────────
+Chart.defaults.color='#94A3B8';
+Chart.defaults.borderColor='rgba(255,255,255,0.05)';
+function initCharts(){
+  new Chart(document.getElementById('ch-seats'),{type:'bar',data:{labels:['AAP 2022','BJP 2022','INC 2022','IND 2022','AAP Apr26','BJP+IVP Apr26'],datasets:[{data:[134,104,9,3,99,131],backgroundColor:['rgba(255,107,26,.7)','rgba(245,158,11,.7)','rgba(56,189,248,.7)','rgba(148,163,184,.4)','rgba(255,107,26,.3)','rgba(245,158,11,.3)'],borderColor:'transparent',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(255,255,255,0.03)'}},x:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-margins'),{type:'doughnut',data:{labels:['Under 200 (Extreme)','200–500 (High)','500–2000 (Medium)','2000+ (Low)'],datasets:[{data:[12,23,89,126],backgroundColor:['rgba(239,68,68,.7)','rgba(255,107,26,.7)','rgba(245,158,11,.7)','rgba(148,163,184,.3)'],borderColor:'transparent',hoverOffset:8}]},options:{responsive:true,cutout:'60%',plugins:{legend:{position:'bottom',labels:{padding:12,font:{size:11}}}}}});
+  new Chart(document.getElementById('ch-cluster'),{type:'bar',data:{labels:['South Delhi','Dwarka Corr.','Mayur Vihar','Rohini Sector','Sangam Vihar'],datasets:[{label:'Wards',data:[9,7,7,10,8],backgroundColor:'rgba(255,107,26,.4)',borderColor:'var(--saffron)',borderWidth:1,borderRadius:4},{label:'Target Seats',data:[7,5,5,6,4],backgroundColor:'rgba(56,189,248,.4)',borderColor:'var(--elec)',borderWidth:1,borderRadius:4}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true,grid:{color:'rgba(255,255,255,0.03)'}},x:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-aap'),{type:'line',data:{labels:['Dec 2022','Sept 2024','Feb 2025','May 2025','Apr 2026'],datasets:[{label:'AAP MCD Seats',data:[134,128,118,108,99],borderColor:'var(--saffron)',backgroundColor:'rgba(255,107,26,.1)',tension:.4,fill:true,pointBackgroundColor:'var(--saffron)'}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,min:80,grid:{color:'rgba(255,255,255,0.03)'}},x:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-bypoll'),{type:'bar',data:{labels:['BJP','AAP','INC','AIFB'],datasets:[{data:[7,3,1,1],backgroundColor:['rgba(245,158,11,.7)','rgba(255,107,26,.7)','rgba(56,189,248,.7)','rgba(16,185,129,.7)'],borderColor:'transparent',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false},title:{display:true,text:'Dec 2025 MCD Bypolls — 12 Wards',color:'#94A3B8',font:{size:11}}},scales:{y:{beginAtZero:true,max:12,grid:{color:'rgba(255,255,255,0.03)'}},x:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-complaints'),{type:'bar',data:{labels:['Garbage/Sanitation','Waterlogging','Roads/Footpath','Stray Animals','Encroachment','Street Lights'],datasets:[{data:[3200,1850,1400,890,720,480],backgroundColor:'rgba(255,107,26,.6)',borderColor:'transparent',borderRadius:4}]},options:{responsive:true,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'rgba(255,255,255,0.03)'}},y:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-grief'),{type:'radar',data:{labels:['Unauthorized Colonies','DDA Flat Zones','Outer Rural','Middle Class RWA','JJ Clusters','Old Delhi'],datasets:[{label:'Grievance Intensity',data:[92,74,58,82,65,70],borderColor:'var(--saffron)',backgroundColor:'rgba(255,107,26,.15)',pointBackgroundColor:'var(--saffron)'}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{r:{beginAtZero:true,max:100,grid:{color:'rgba(255,255,255,0.07)'},ticks:{color:'var(--g5)',font:{size:9}}}}}});
+  new Chart(document.getElementById('ch-voter'),{type:'doughnut',data:{labels:['Educated DDA Professional','Aspirational Working Class','Youth / Student','Purvanchali Migrant','Govt Employee','SC Community'],datasets:[{data:[22,25,15,20,10,8],backgroundColor:['rgba(56,189,248,.7)','rgba(255,107,26,.7)','rgba(16,185,129,.7)','rgba(245,158,11,.7)','rgba(168,85,247,.7)','rgba(148,163,184,.5)'],borderColor:'transparent',hoverOffset:8}]},options:{responsive:true,cutout:'55%',plugins:{legend:{position:'bottom',labels:{padding:10,font:{size:10}}}}}});
+  new Chart(document.getElementById('ch-turnout'),{type:'bar',data:{labels:['South Edu Belt','Dwarka Sector','East Trans-Yamuna','Rohini Sector','Sangam Vihar','Rural Outer','NE Communal'],datasets:[{label:'Avg Turnout',data:[40,44,49,46,48,60,60],backgroundColor:['rgba(56,189,248,.6)','rgba(56,189,248,.6)','rgba(255,107,26,.6)','rgba(56,189,248,.6)','rgba(255,107,26,.6)','rgba(239,68,68,.6)','rgba(239,68,68,.6)'],borderColor:'transparent',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:70,grid:{color:'rgba(255,255,255,0.03)'}},x:{grid:{display:false}}}}});
+  new Chart(document.getElementById('ch-sentiment'),{type:'bar',data:{labels:['MCD Garbage','Waterlogging','Pollution','311 App','Defection','Yamuna'],datasets:[{label:'Negative %',data:[82,78,75,91,88,85],backgroundColor:'rgba(239,68,68,.6)',borderRadius:4},{label:'Hopeful %',data:[18,22,25,9,12,15],backgroundColor:'rgba(16,185,129,.5)',borderRadius:4}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,max:100,grid:{color:'rgba(255,255,255,0.03)'}}}}});
+  new Chart(document.getElementById('ch-res'),{type:'pie',data:{labels:['General/Open (125)','General-Women (83)','SC-Open (21)','SC-Women (21)'],datasets:[{data:[125,83,21,21],backgroundColor:['rgba(148,163,184,.6)','rgba(168,85,247,.6)','rgba(59,130,246,.6)','rgba(16,185,129,.6)'],borderColor:'transparent'}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{padding:10,font:{size:10}}}}}});
+}
+
+// ──────────── COUNTER ANIMATION ────────────
+function animCount(id,target,prefix='',suffix='',dur=1800){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const start=Date.now();
+  const t=setInterval(()=>{
+    const prog=Math.min((Date.now()-start)/dur,1);
+    const ease=1-Math.pow(1-prog,3);
+    el.textContent=prefix+Math.round(target*ease).toLocaleString()+suffix;
+    if(prog===1)clearInterval(t);
+  },16);
+}
+
+// ──────────── LIVE INTEL TRACKER ────────────
+let currentTopic='Delhi MCD 2027 election news governance failure civic grievances';
+function setTopic(btn,topic){
+  document.querySelectorAll('.live-controls .live-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTopic=topic;
+}
+
+async function fetchIntel(){
+  const feed=document.getElementById('live-feed');
+  const btn=document.getElementById('fetch-btn');
+  const statsRow=document.getElementById('live-stats-row');
+  btn.disabled=true; btn.textContent='⟳ FETCHING...'; btn.style.background='rgba(255,107,26,.3)';
+  feed.innerHTML=`<div class="live-loading"><div class="spinner"></div><div style="font-family:var(--fc);font-size:14px">Searching live intelligence on: <strong style="color:var(--saffron)">${currentTopic}</strong></div><div style="font-family:var(--fm);font-size:10px;color:var(--g5);margin-top:4px">Powered by AI web search</div></div>`;
+  statsRow.style.display='none';
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        tools:[{type:'web_search_20250305',name:'web_search'}],
+        system:`You are a political intelligence analyst for NAGRIK, a new civic platform planning to contest Delhi MCD 2027 elections. Search for the latest news and developments on the given topic. 
+
+Return ONLY a JSON object (no markdown, no backticks) with this exact structure:
+{
+  "summary": "2-3 sentence tactical summary for NAGRIK strategists",
+  "items": [
+    {
+      "title": "Headline/finding",
+      "source": "Source name + date if known",
+      "body": "2-3 sentence analysis of what this means for NAGRIK",
+      "tags": ["tag1", "tag2"],
+      "color": "s|b|g|r|p",
+      "sentiment": "angry|hopeful|cynical|neutral"
+    }
+  ],
+  "stats": [
+    {"val": "number or text", "lab": "short label"}
+  ],
+  "nagrik_action": "One specific action NAGRIK should take based on this intelligence"
+}
+Color codes: s=saffron/orange, b=blue, g=green, r=red, p=purple. Return 4-6 items. Stats: 3-4 relevant numbers.`,
+        messages:[{role:'user',content:`Search for latest intelligence on: ${currentTopic}. Focus on what matters most for a new civic platform (NAGRIK) contesting Delhi MCD 2027 elections against AAP and BJP.`}]
+      })
+    });
+    const data=await resp.json();
+    const textBlocks=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    let parsed;
+    try{
+      const clean=textBlocks.replace(/```json|```/g,'').trim();
+      parsed=JSON.parse(clean);
+    }catch{
+      parsed={
+        summary:"Live intelligence fetched. Analysis below based on current web search results.",
+        items:[{title:"Intelligence Retrieved",source:"Live Search",body:textBlocks.slice(0,400)+"...",tags:["LIVE"],color:"s",sentiment:"neutral"}],
+        stats:[{val:"LIVE",lab:"DATA SOURCE"},{val:new Date().toLocaleTimeString('en-IN'),lab:"FETCHED AT"}],
+        nagrik_action:"Review full search results for actionable intelligence."
+      };
+    }
+    document.getElementById('last-fetch').textContent=`LAST FETCHED: ${new Date().toLocaleTimeString('en-IN')} IST`;
+    if(parsed.stats&&parsed.stats.length>0){
+      statsRow.style.display='grid';
+      statsRow.innerHTML=parsed.stats.map(s=>`<div class="live-stat"><span class="live-stat-val">${s.val}</span><div class="live-stat-lab">${s.lab}</div></div>`).join('');
+    }
+    const colorMap={s:'',b:'bi',g:'gi',r:'ri',p:'pi'};
+    const sentMap={angry:'sa',hopeful:'sh2',cynical:'sc',neutral:'sc'};
+    feed.innerHTML=(parsed.summary?`<div class="hbox" style="margin-bottom:16px"><p><strong>INTEL SUMMARY:</strong> ${parsed.summary}</p></div>`:'')
+      +(parsed.items||[]).map(item=>`<div class="live-item ${colorMap[item.color]||''}">
+        <div class="live-item-header"><span class="live-item-source">${item.source||'LIVE SEARCH'}</span><span class="live-item-time">${new Date().toLocaleTimeString('en-IN')}</span></div>
+        <div class="live-item-title">${item.title}</div>
+        <div class="live-item-body">${item.body}</div>
+        <div class="live-item-tags">${(item.tags||[]).map(t=>`<span class="live-tag lt-${item.color==='r'?'red':item.color==='b'?'blue':item.color==='g'?'green':item.color==='p'?'purple':'amber'}">${t}</span>`).join('')}<span class="ins-sent ${sentMap[item.sentiment]||'sc'}" style="margin-left:auto">${(item.sentiment||'').toUpperCase()}</span></div>
+      </div>`).join('')
+      +(parsed.nagrik_action?`<div class="hbox g" style="margin-top:16px"><p><strong>⚡ NAGRIK ACTION SIGNAL:</strong> ${parsed.nagrik_action}</p></div>`:'');
+  }catch(err){
+    feed.innerHTML=`<div class="live-error">⚠ FETCH ERROR: ${err.message}<br><br><span style="font-size:11px;color:var(--g5)">Check network connection and try again.</span></div>`;
+  }finally{
+    btn.disabled=false; btn.textContent='▶ FETCH INTEL'; btn.style.background='var(--saffron)';
+  }
+}
+
+// ──────────── TIMELINE — PLAYBOOK (removed from separate panel, woven into Alliance) ────────────
+
+// ──────────── INIT ────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  renderTier(T1,'tb1','t1');
+  renderTier(T2,'tb2','t2');
+  renderTier(T3,'tb3','t3');
+  renderClusters();
+  renderParties();
+  renderGrievances();
+  renderDemos();
+  renderSocial();
+  renderResTable();
+  renderCrits();
+  renderAlliances();
+  renderAW(AW);
+  initCharts();
+  setTimeout(()=>{
+    animCount('c1',250); animCount('c2',60); animCount('c3',30);
+    animCount('c4',24,'','%'); animCount('c5',13500); animCount('c6',35);
+    animCount('c7',38,'','%'); animCount('c8',445);
+  },400);
+});
+</script>
+</body>
+</html>
